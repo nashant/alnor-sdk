@@ -1,0 +1,21 @@
+# Codecov configuration
+coverage:
+  status:
+    project:
+      default:
+        target: 80%
+        threshold: 2%
+    patch:
+      default:
+        target: 80%
+
+  ignore:
+    - "tests/**"
+    - "examples/**"
+    - "scripts/**"
+    - "setup.py"
+
+comment:
+  layout: "reach,diff,flags,tree"
+  behavior: default
+  require_changes: false

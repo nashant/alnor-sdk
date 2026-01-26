@@ -1,0 +1,68 @@
+[
+  {
+    "productId": "0001c844",
+    "name": "Exhaust Fan",
+    "nameOfficial": "VMC-02VJ04",
+    "code": "ventilation_unit"
+  },
+  {
+    "productId": "0001c89f",
+    "name": "Heat Recovery Unit",
+    "nameOfficial": "VMD-02RMS37-2",
+    "code": "wtw"
+  },
+  {
+    "productId": "0001c84f",
+    "name": "Heat Recovery Unit",
+    "nameOfficial": "VMD-02RPS54",
+    "code": "wtw"
+  },
+  {
+    "productId": "0001c88e",
+    "name": "Heat Recovery Unit",
+    "nameOfficial": "VMD-02RPS66",
+    "code": "wtw"
+  },
+  {
+    "productId": "0001c8a0",
+    "name": "Heat Recovery Unit",
+    "nameOfficial": "VMD-02RPS66-2",
+    "code": "wtw"
+  },
+  {
+    "productId": "0001c892",
+    "name": "Heat Recovery Unit",
+    "nameOfficial": "VMD-02RPS78",
+    "code": "wtw"
+  },
+  {
+    "productId": "0001c8a1",
+    "name": "Heat Recovery Unit",
+    "nameOfficial": "VMD-02RPS78-2",
+    "code": "wtw"
+  },
+  {
+    "productId": "0001c845",
+    "name": "CO2 Sensor (on-wall)",
+    "nameOfficial": "VMS-02C05",
+    "code": "co2_sensor_vms"
+  },
+  {
+    "productId": "0001c86c",
+    "name": "CO2 Sensor (in-wall)",
+    "nameOfficial": "VMI-02MC02",
+    "code": "co2_sensor_vmi"
+  },
+  {
+    "productId": "0001c846",
+    "name": "Humidity Sensor (on-wall)",
+    "nameOfficial": "VMS-02HB04",
+    "code": "humidity_sensor_vms"
+  },
+  {
+    "productId": "0001c86a",
+    "name": "Humidity Sensor (in-wall)",
+    "nameOfficial": "VMI-02MPH04",
+    "code": "humidity_sensor_vmi"
+  }
+]

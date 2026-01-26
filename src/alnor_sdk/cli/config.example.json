@@ -1,0 +1,21 @@
+{
+  "connection": {
+    "type": "cloud",
+    "timeout": 10.0
+  },
+  "cloud": {
+    "username": "",
+    "api_url": "https://api.connect2myhome.eu/v1"
+  },
+  "modbus": {
+    "port": 502,
+    "timeout": 5.0
+  },
+  "output": {
+    "format": "auto",
+    "color": true,
+    "watch_interval": 5
+  },
+  "devices": {},
+  "zones": {}
+}

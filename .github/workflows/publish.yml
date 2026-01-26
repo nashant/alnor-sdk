@@ -1,0 +1,128 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g., 0.1.0)'
+        required: true
+        type: string
+      confirm:
+        description: 'Type "publish" to confirm release to production PyPI'
+        required: true
+        type: string
+
+jobs:
+  validate:
+    name: Validate inputs
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check confirmation
+      run: |
+        if [ "${{ github.event.inputs.confirm }}" != "publish" ]; then
+          echo "Error: You must type 'publish' to confirm"
+          exit 1
+        fi
+
+  build-and-publish:
+    name: Build and publish to PyPI
+    runs-on: ubuntu-latest
+    needs: validate
+    environment:
+      name: pypi
+      url: https://pypi.org/project/alnor-sdk/
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+
+    - name: Install build dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install build twine
+
+    - name: Verify version matches
+      run: |
+        PYPROJECT_VERSION=$(grep -Po '(?<=version = ")[^"]*' pyproject.toml)
+        if [ "$PYPROJECT_VERSION" != "${{ github.event.inputs.version }}" ]; then
+          echo "Error: pyproject.toml version ($PYPROJECT_VERSION) does not match input version (${{ github.event.inputs.version }})"
+          exit 1
+        fi
+        echo "Version verified: $PYPROJECT_VERSION"
+
+    - name: Verify git tag exists
+      run: |
+        if ! git ls-remote --tags origin | grep -q "refs/tags/v${{ github.event.inputs.version }}"; then
+          echo "Warning: Git tag v${{ github.event.inputs.version }} does not exist"
+          echo "Consider creating a tag: git tag -a v${{ github.event.inputs.version }} -m 'Release v${{ github.event.inputs.version }}' && git push origin v${{ github.event.inputs.version }}"
+        fi
+
+    - name: Run tests
+      run: |
+        pip install -e .[dev]
+        pytest tests/unit -v
+
+    - name: Clean previous builds
+      run: |
+        rm -rf dist/ build/ *.egg-info
+
+    - name: Build package
+      run: python -m build
+
+    - name: Check package
+      run: twine check dist/*
+
+    - name: Publish to PyPI
+      env:
+        TWINE_USERNAME: __token__
+        TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+      run: |
+        twine upload dist/*
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: dist-${{ github.event.inputs.version }}
+        path: dist/
+        retention-days: 90
+
+    - name: Create GitHub Release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: v${{ github.event.inputs.version }}
+        release_name: Release v${{ github.event.inputs.version }}
+        body: |
+          ## Release v${{ github.event.inputs.version }}
+
+          Published to PyPI: https://pypi.org/project/alnor-sdk/${{ github.event.inputs.version }}/
+
+          ### Installation
+          ```bash
+          pip install alnor-sdk==${{ github.event.inputs.version }}
+          ```
+
+          See [CHANGELOG.md](CHANGELOG.md) for details.
+        draft: false
+        prerelease: false
+
+    - name: Summary
+      run: |
+        echo "## 🚀 Published to PyPI" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Version:** ${{ github.event.inputs.version }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### Installation" >> $GITHUB_STEP_SUMMARY
+        echo '```bash' >> $GITHUB_STEP_SUMMARY
+        echo "pip install alnor-sdk==${{ github.event.inputs.version }}" >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### Links" >> $GITHUB_STEP_SUMMARY
+        echo "- PyPI: https://pypi.org/project/alnor-sdk/${{ github.event.inputs.version }}/" >> $GITHUB_STEP_SUMMARY
+        echo "- GitHub Release: https://github.com/${{ github.repository }}/releases/tag/v${{ github.event.inputs.version }}" >> $GITHUB_STEP_SUMMARY
