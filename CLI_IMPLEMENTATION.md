@@ -264,7 +264,7 @@ pip install alnor-sdk[cli,tui]
 
 ```bash
 # Development installation
-git clone https://github.com/yourusername/alnor-sdk
+git clone https://github.com/nashant/alnor-sdk
 cd alnor-sdk
 pip install -e ".[cli,dev]"
 

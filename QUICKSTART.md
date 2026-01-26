@@ -192,7 +192,7 @@ pip install --upgrade alnor-sdk
 
 ## Getting Help
 
-- **GitHub Issues**: https://github.com/yourusername/alnor-sdk/issues
+- **GitHub Issues**: https://github.com/nashant/alnor-sdk/issues
 - **Documentation**: See [README.md](README.md)
 
 ## Common Patterns

@@ -64,7 +64,7 @@ git push origin vX.X.X
 ### Verify Release
 - [ ] Check PyPI page: https://pypi.org/project/alnor-sdk/
 - [ ] Test installation: `pip install alnor-sdk==X.X.X`
-- [ ] Verify GitHub Release created: https://github.com/yourusername/alnor-sdk/releases
+- [ ] Verify GitHub Release created: https://github.com/nashant/alnor-sdk/releases
 - [ ] Check badges in README are up to date
 
 ## Post-Release

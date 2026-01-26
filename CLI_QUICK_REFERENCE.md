@@ -244,5 +244,5 @@ alnor control temperature living_room --sensor indoor --json
 ## Support
 
 For issues and questions:
-- GitHub Issues: https://github.com/yourusername/alnor-sdk/issues
-- Documentation: https://github.com/yourusername/alnor-sdk
+- GitHub Issues: https://github.com/nashant/alnor-sdk/issues
+- Documentation: https://github.com/nashant/alnor-sdk

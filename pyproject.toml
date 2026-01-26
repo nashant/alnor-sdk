@@ -56,10 +56,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/alnor-sdk"
-Documentation = "https://github.com/yourusername/alnor-sdk#readme"
-Repository = "https://github.com/yourusername/alnor-sdk"
-Issues = "https://github.com/yourusername/alnor-sdk/issues"
+Homepage = "https://github.com/nashant/alnor-sdk"
+Documentation = "https://github.com/nashant/alnor-sdk#readme"
+Repository = "https://github.com/nashant/alnor-sdk"
+Issues = "https://github.com/nashant/alnor-sdk/issues"
 
 [project.scripts]
 alnor = "alnor_sdk.cli.__main__:main"
