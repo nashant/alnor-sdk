@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from typing import List, Optional
 from pymodbus.client import AsyncModbusTcpClient
 from pymodbus.exceptions import ModbusException
 
