@@ -305,7 +305,7 @@ def integration_config():
 # ============================================================================
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def event_loop_policy():
     """Set the event loop policy for async tests."""
     import asyncio
