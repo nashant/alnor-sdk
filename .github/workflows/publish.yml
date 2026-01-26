@@ -28,6 +28,9 @@ jobs:
     name: Build and publish to PyPI
     runs-on: ubuntu-latest
     needs: validate
+    permissions:
+      contents: write
+      id-token: write
     environment:
       name: pypi
       url: https://pypi.org/project/alnor-sdk/
@@ -96,25 +99,22 @@ jobs:
         retention-days: 90
 
     - name: Create GitHub Release
-      uses: actions/create-release@v1
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        tag_name: v${{ github.event.inputs.version }}
-        release_name: Release v${{ github.event.inputs.version }}
-        body: |
-          ## Release v${{ github.event.inputs.version }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release create v${{ github.event.inputs.version }} \
+          --title "Release v${{ github.event.inputs.version }}" \
+          --notes "## Release v${{ github.event.inputs.version }}
 
-          Published to PyPI: https://pypi.org/project/alnor-sdk/${{ github.event.inputs.version }}/
+        Published to PyPI: https://pypi.org/project/alnor-sdk/${{ github.event.inputs.version }}/
 
-          ### Installation
-          ```bash
-          pip install alnor-sdk==${{ github.event.inputs.version }}
-          ```
+        ### Installation
+        \`\`\`bash
+        pip install alnor-sdk==${{ github.event.inputs.version }}
+        \`\`\`
 
-          See [CHANGELOG.md](CHANGELOG.md) for details.
-        draft: false
-        prerelease: false
+        See [CHANGELOG.md](CHANGELOG.md) for details." \
+          dist/*
 
     - name: Summary
       run: |
