@@ -48,7 +48,7 @@ jobs:
 
     - name: Verify version matches
       run: |
-        PYPROJECT_VERSION=$(grep -Po '(?<=version = ")[^"]*' pyproject.toml)
+        PYPROJECT_VERSION=$(grep -Po '^version = "\K[^"]*' pyproject.toml)
         if [ "$PYPROJECT_VERSION" != "${{ github.event.inputs.version }}" ]; then
           echo "Error: pyproject.toml version ($PYPROJECT_VERSION) does not match input version (${{ github.event.inputs.version }})"
           exit 1
