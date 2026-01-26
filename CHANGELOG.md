@@ -5,9 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-01-26
+
+### Fixed
+- **Temperature Display Bug**: Fixed Cloud API temperature values displaying as 1/10th their actual value
+  - Cloud API returns temperature in Celsius (e.g., 21.5°C) while Modbus returns raw values (215)
+  - Updated `CloudClient` to normalize temperature values to match Modbus format
+  - Affects all temperature sensors: indoor, outdoor, exhaust, supply, and ambient
+  - Added comprehensive tests for temperature normalization
+
+### Changed
+- Fixed pytest fixture scope issue for `event_loop_policy` (now session-scoped)
+
 ## [Unreleased] - In Development
 
-This SDK is currently in development and has not been released yet.
+This SDK is currently in development.
 
 **Testing Status**: Currently tested only with **HRU-PremAir-450** via **Cloud API**. Modbus TCP functionality is untested.
 

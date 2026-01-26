@@ -63,7 +63,7 @@ Update the version in `pyproject.toml`:
 
 ```toml
 [project]
-version = "0.1.0"  # Change this
+version = "0.2.0"  # Change this
 ```
 
 ### Step 2: Update CHANGELOG
@@ -71,7 +71,7 @@ version = "0.1.0"  # Change this
 Add release notes to `CHANGELOG.md`:
 
 ```markdown
-## [0.1.0] - 2024-01-25
+## [0.2.0] - 2024-01-25
 
 ### Added
 - Initial release
@@ -84,7 +84,7 @@ Add release notes to `CHANGELOG.md`:
 
 ```bash
 git add pyproject.toml CHANGELOG.md
-git commit -m "Bump version to 0.1.0"
+git commit -m "Bump version to 0.2.0"
 git push origin main
 ```
 
@@ -93,20 +93,20 @@ git push origin main
 1. Go to **Actions** tab on GitHub
 2. Click **Publish to Test PyPI** workflow
 3. Click **Run workflow**
-4. Enter the version (e.g., `0.1.0`)
+4. Enter the version (e.g., `0.2.0`)
 5. Click **Run workflow** button
 
 Wait for the workflow to complete, then test the installation:
 
 ```bash
-pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple alnor-sdk==0.1.0
+pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple alnor-sdk==0.2.0
 ```
 
 ### Step 5: Create Git Tag
 
 ```bash
-git tag -a v0.1.0 -m "Release v0.1.0"
-git push origin v0.1.0
+git tag -a v0.2.0 -m "Release v0.2.0"
+git push origin v0.2.0
 ```
 
 ### Step 6: Publish to Production PyPI
@@ -114,7 +114,7 @@ git push origin v0.1.0
 1. Go to **Actions** tab on GitHub
 2. Click **Publish to PyPI** workflow
 3. Click **Run workflow**
-4. Enter the version (e.g., `0.1.0`)
+4. Enter the version (e.g., `0.2.0`)
 5. Type `publish` in the confirmation field
 6. Click **Run workflow** button
 
@@ -125,7 +125,7 @@ If you set up environment protection, you'll need to approve the deployment.
 Check that the package is available:
 
 ```bash
-pip install alnor-sdk==0.1.0
+pip install alnor-sdk==0.2.0
 ```
 
 Visit the PyPI page: https://pypi.org/project/alnor-sdk/
@@ -188,13 +188,13 @@ Visit the PyPI page: https://pypi.org/project/alnor-sdk/
 Follow [Semantic Versioning](https://semver.org/):
 
 - **Major** (1.0.0): Breaking changes
-- **Minor** (0.1.0): New features, backward compatible
+- **Minor** (0.2.0): New features, backward compatible
 - **Patch** (0.1.1): Bug fixes, backward compatible
 
 For pre-releases:
-- Alpha: `0.1.0a1`
-- Beta: `0.1.0b1`
-- Release Candidate: `0.1.0rc1`
+- Alpha: `0.2.0a1`
+- Beta: `0.2.0b1`
+- Release Candidate: `0.2.0rc1`
 
 ## Manual Publishing (Alternative)
 

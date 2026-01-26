@@ -39,7 +39,7 @@ Use version pinning in production to avoid surprise breakage:
 
 ```bash
 # pyproject.toml or requirements.txt
-alnor-sdk>=0.1.0,<0.2.0  # Allows patch updates, blocks minor/major updates
+alnor-sdk>=0.2.0,<0.3.0  # Allows patch updates, blocks minor/major updates
 ```
 
 ## Backward Compatibility
