@@ -58,9 +58,13 @@ jobs:
     - name: Verify git tag exists
       run: |
         if ! git ls-remote --tags origin | grep -q "refs/tags/v${{ github.event.inputs.version }}"; then
-          echo "Warning: Git tag v${{ github.event.inputs.version }} does not exist"
-          echo "Consider creating a tag: git tag -a v${{ github.event.inputs.version }} -m 'Release v${{ github.event.inputs.version }}' && git push origin v${{ github.event.inputs.version }}"
+          echo "Error: Git tag v${{ github.event.inputs.version }} does not exist"
+          echo "Please create and push the tag first:"
+          echo "  git tag -a v${{ github.event.inputs.version }} -m 'Release v${{ github.event.inputs.version }}'"
+          echo "  git push origin v${{ github.event.inputs.version }}"
+          exit 1
         fi
+        echo "✓ Git tag v${{ github.event.inputs.version }} exists"
 
     - name: Run tests
       run: |
