@@ -1,9 +1,9 @@
 """Output formatters."""
 
-from .table import TableFormatter
+from ..utils import is_terminal
 from .json_formatter import JsonFormatter
 from .simple import SimpleFormatter
-from ..utils import is_terminal
+from .table import TableFormatter
 
 
 def get_formatter(force_json: bool = False, force_simple: bool = False):

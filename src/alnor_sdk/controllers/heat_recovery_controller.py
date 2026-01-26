@@ -7,9 +7,11 @@ Requires Python 3.13+ for modern type hints.
 """
 
 import logging
-from ..models import DeviceState, VentilationMode, HeatRecoveryUnitRegister
-from ..utils.conversions import raw_temp_to_celsius
+from typing import cast
+
+from ..models import DeviceState, HeatRecoveryUnitRegister, VentilationMode
 from ..protocols import RegisterClientProtocol
+from ..utils.conversions import raw_temp_to_celsius
 
 logger = logging.getLogger(__name__)
 
@@ -77,7 +79,7 @@ class HeatRecoveryUnitController:
         """
         try:
             # Read all registers in one batch for efficiency
-            addresses = [
+            addresses: list[int] = [
                 HeatRecoveryUnitRegister.VENTILATION_SPEED,
                 HeatRecoveryUnitRegister.EXHAUST_FAN_SPEED_PERCENTAGE,
                 HeatRecoveryUnitRegister.SUPPLY_FAN_SPEED_PERCENTAGE,
@@ -171,13 +173,13 @@ class HeatRecoveryUnitController:
             if speed == 0:
                 mode_value = 0
             elif speed <= 25:
-                mode_value = VentilationMode.AWAY.mode_value
+                mode_value = cast(int, VentilationMode.AWAY.mode_value)
             elif speed <= 50:
-                mode_value = VentilationMode.HOME.mode_value
+                mode_value = cast(int, VentilationMode.HOME.mode_value)
             elif speed <= 75:
-                mode_value = VentilationMode.AUTO.mode_value
+                mode_value = cast(int, VentilationMode.AUTO.mode_value)
             else:
-                mode_value = VentilationMode.PARTY.mode_value
+                mode_value = cast(int, VentilationMode.PARTY.mode_value)
 
             await self.client.write_register(
                 HeatRecoveryUnitRegister.VENTILATION_SPEED_SET, mode_value
@@ -198,6 +200,8 @@ class HeatRecoveryUnitController:
             RegisterWriteError: If writing register fails
         """
         mode_value = mode.to_register_value()
+        if mode_value is None:
+            raise ValueError(f"Mode {mode} does not have a register value")
         await self.client.write_register(
             HeatRecoveryUnitRegister.VENTILATION_SPEED_SET,
             mode_value,

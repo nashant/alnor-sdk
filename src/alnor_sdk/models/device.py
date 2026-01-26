@@ -1,7 +1,9 @@
 """Device data models."""
 
-from pydantic import BaseModel, Field
 from typing import Optional
+
+from pydantic import BaseModel, Field
+
 from .enums import ProductType, VentilationMode
 
 

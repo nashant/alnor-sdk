@@ -1,6 +1,7 @@
 """Tests for exceptions."""
 
 import pytest
+
 from alnor_sdk.exceptions import (
     AlnorException,
     ConnectionError,

@@ -1,10 +1,11 @@
 """Device control commands."""
 
 import asyncio
+
 import typer
 
-from ..utils import error, success, info
 from ..config import get_config
+from ..utils import error, info, success
 
 app = typer.Typer(help="Control devices")
 
@@ -52,11 +53,10 @@ async def set_device_speed(device_id: str, speed: int):
     device_type = device_type_map.get(device_type_str, DeviceType.HEAT_RECOVERY_UNIT)
 
     try:
-        client = AlnorClient()
-        device = await client.connect_device(host, device_id, device_type)
-        await device.set_speed(speed)
-        success(f"Speed set to {speed}%")
-        await client.close()
+        async with AlnorClient() as client:
+            await client.connect(device_id, host, device_type)
+            await client.set_speed(device_id, speed)
+            success(f"Speed set to {speed}%")
 
     except Exception as e:
         error(f"Failed to set speed: {e}")
@@ -121,11 +121,10 @@ async def set_device_mode(device_id: str, mode: str):
     ventilation_mode = mode_map.get(mode)
 
     try:
-        client = AlnorClient()
-        device = await client.connect_device(host, device_id, device_type)
-        await device.set_mode(ventilation_mode)
-        success(f"Mode set to {mode.upper()}")
-        await client.close()
+        async with AlnorClient() as client:
+            await client.connect(device_id, host, device_type)
+            await client.set_mode(device_id, ventilation_mode)
+            success(f"Mode set to {mode.upper()}")
 
     except Exception as e:
         error(f"Failed to set mode: {e}")
@@ -160,9 +159,10 @@ async def read_temperature(device_id: str, sensor: str, json_output: bool):
         sensor: Sensor name
         json_output: Whether to output JSON
     """
+    import json
+
     from ...client import AlnorClient
     from ...devices import DeviceType
-    import json
 
     config = get_config()
     devices = config.get("devices", {})
@@ -184,24 +184,22 @@ async def read_temperature(device_id: str, sensor: str, json_output: bool):
     device_type = device_type_map.get(device_type_str, DeviceType.HEAT_RECOVERY_UNIT)
 
     try:
-        client = AlnorClient()
-        device = await client.connect_device(host, device_id, device_type)
-        state = await device.get_state()
+        async with AlnorClient() as client:
+            await client.connect(device_id, host, device_type)
+            state = await client.get_state(device_id)
 
-        # Get temperature based on sensor type
-        temp_attr = f"{sensor}_temperature"
-        temperature = getattr(state, temp_attr, None)
+            # Get temperature based on sensor type
+            temp_attr = f"{sensor}_temperature"
+            temperature = getattr(state, temp_attr, None)
 
-        if temperature is None:
-            error(f"Temperature sensor '{sensor}' not available on this device")
-            raise typer.Exit(1)
+            if temperature is None:
+                error(f"Temperature sensor '{sensor}' not available on this device")
+                raise typer.Exit(1)
 
-        if json_output:
-            print(json.dumps({"sensor": sensor, "temperature": temperature, "unit": "C"}))
-        else:
-            info(f"{sensor.capitalize()} temperature: {temperature}°C")
-
-        await client.close()
+            if json_output:
+                print(json.dumps({"sensor": sensor, "temperature": temperature, "unit": "C"}))
+            else:
+                info(f"{sensor.capitalize()} temperature: {temperature}°C")
 
     except Exception as e:
         error(f"Failed to read temperature: {e}")

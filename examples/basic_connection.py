@@ -1,6 +1,7 @@
 """Basic connection and control example."""
 
 import asyncio
+
 from alnor_sdk import AlnorClient, ProductType
 
 

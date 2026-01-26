@@ -1,8 +1,9 @@
 """Unit tests for AlnorCloudApi environment variable loading."""
 
 import os
-import pytest
 from unittest.mock import patch
+
+import pytest
 
 from alnor_sdk.communication.alnor_cloud_api import AlnorCloudApi
 

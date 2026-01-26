@@ -5,9 +5,9 @@ This example shows how to call the CLI commands from Python code,
 which can be useful for integration into other Python applications.
 """
 
-import subprocess
 import json
-from typing import Dict, List, Any
+import subprocess
+from typing import Any, Dict, List
 
 
 class AlnorCLI:

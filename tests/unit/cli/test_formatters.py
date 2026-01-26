@@ -7,9 +7,9 @@ from io import StringIO
 import pytest
 
 from alnor_sdk.cli.formatters import (
-    TableFormatter,
     JsonFormatter,
     SimpleFormatter,
+    TableFormatter,
     get_formatter,
 )
 

@@ -26,8 +26,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from alnor_sdk.communication import AlnorCloudApi, CloudClient
 from alnor_sdk.controllers import HeatRecoveryUnitController
-from alnor_sdk.models.enums import VentilationMode
 from alnor_sdk.exceptions import CloudAuthenticationError, ConnectionError
+from alnor_sdk.models.enums import VentilationMode
 
 
 async def main():

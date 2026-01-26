@@ -3,15 +3,16 @@
 import asyncio
 import os
 import time
-from typing import Dict, List, Optional, Any
+from typing import Any, Dict, List, Optional
+
 import aiohttp
 
 from ..exceptions import (
     AlnorException,
+    CloudAuthenticationError,
+    CommandTimeoutError,
     ConnectionError,
     DeviceNotFoundError,
-    CommandTimeoutError,
-    CloudAuthenticationError,
 )
 
 

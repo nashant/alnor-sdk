@@ -1,5 +1,5 @@
 """CLI commands."""
 
-from . import device, control, zone, monitor
+from . import control, device, monitor, zone
 
 __all__ = ["device", "control", "zone", "monitor"]

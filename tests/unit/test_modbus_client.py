@@ -1,7 +1,8 @@
 """Unit tests for ModbusClient."""
 
-import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
 
 from alnor_sdk.communication.modbus_client import ModbusClient
 from alnor_sdk.exceptions import (

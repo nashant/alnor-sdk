@@ -1,6 +1,7 @@
 """Device discovery example."""
 
 import asyncio
+
 from alnor_sdk import AlnorClient
 
 

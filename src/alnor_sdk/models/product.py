@@ -1,6 +1,7 @@
 """Product data models."""
 
 from pydantic import BaseModel, Field
+
 from .enums import ProductType
 
 
@@ -29,9 +30,9 @@ class Product(BaseModel):
     def readable_registers(self) -> list[int]:
         """Get list of readable Modbus registers for this product type."""
         from .registers import (
+            Co2SensorRegister,
             ExhaustFanRegister,
             HeatRecoveryUnitRegister,
-            Co2SensorRegister,
             HumiditySensorRegister,
         )
 

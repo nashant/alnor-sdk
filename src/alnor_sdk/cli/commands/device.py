@@ -2,12 +2,13 @@
 
 import asyncio
 from typing import Optional
+
 import typer
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from ..utils import error, success, info, get_console
-from ..formatters import get_formatter
 from ..config import get_config
+from ..formatters import get_formatter
+from ..utils import error, get_console, info, success
 
 app = typer.Typer(help="Manage devices")
 
@@ -127,47 +128,44 @@ async def show_device_status(device_id: str, json_output: bool):
     device_type = device_type_map.get(device_type_str, DeviceType.HEAT_RECOVERY_UNIT)
 
     try:
-        # Connect to device
+        # Connect to device and get state
         console = get_console()
-        if console and not json_output:
-            with console.status(f"Connecting to {device_id}..."):
-                client = AlnorClient()
-                device = await client.connect_device(host, device_id, device_type)
-        else:
-            client = AlnorClient()
-            device = await client.connect_device(host, device_id, device_type)
+        async with AlnorClient() as client:
+            if console and not json_output:
+                with console.status(f"Connecting to {device_id}..."):
+                    await client.connect(device_id, host, device_type)
+            else:
+                await client.connect(device_id, host, device_type)
 
-        # Get device state
-        state = await device.get_state()
+            # Get device state
+            state = await client.get_state(device_id)
 
-        # Format output
-        formatter = get_formatter(force_json=json_output)
-        state_dict = {
-            "name": device_id,
-            "type": device_type_str,
-            "mode": state.mode.name if hasattr(state, "mode") else "N/A",
-            "speed": state.speed if hasattr(state, "speed") else 0,
-        }
+            # Format output
+            formatter = get_formatter(force_json=json_output)
+            state_dict = {
+                "name": device_id,
+                "type": device_type_str,
+                "mode": state.mode.name if hasattr(state, "mode") else "N/A",
+                "speed": state.speed if hasattr(state, "speed") else 0,
+            }
 
-        # Add temperature readings if available
-        if hasattr(state, "indoor_temperature") and state.indoor_temperature is not None:
-            state_dict["indoor_temp"] = state.indoor_temperature
-        if hasattr(state, "outdoor_temperature") and state.outdoor_temperature is not None:
-            state_dict["outdoor_temp"] = state.outdoor_temperature
-        if hasattr(state, "exhaust_temperature") and state.exhaust_temperature is not None:
-            state_dict["exhaust_temp"] = state.exhaust_temperature
-        if hasattr(state, "supply_temperature") and state.supply_temperature is not None:
-            state_dict["supply_temp"] = state.supply_temperature
+            # Add temperature readings if available
+            if hasattr(state, "indoor_temperature") and state.indoor_temperature is not None:
+                state_dict["indoor_temp"] = state.indoor_temperature
+            if hasattr(state, "outdoor_temperature") and state.outdoor_temperature is not None:
+                state_dict["outdoor_temp"] = state.outdoor_temperature
+            if hasattr(state, "exhaust_temperature") and state.exhaust_temperature is not None:
+                state_dict["exhaust_temp"] = state.exhaust_temperature
+            if hasattr(state, "supply_temperature") and state.supply_temperature is not None:
+                state_dict["supply_temp"] = state.supply_temperature
 
-        # Add sensor readings if available
-        if hasattr(state, "co2") and state.co2 is not None:
-            state_dict["co2"] = state.co2
-        if hasattr(state, "humidity") and state.humidity is not None:
-            state_dict["humidity"] = state.humidity
+            # Add sensor readings if available
+            if hasattr(state, "co2") and state.co2 is not None:
+                state_dict["co2"] = state.co2
+            if hasattr(state, "humidity") and state.humidity is not None:
+                state_dict["humidity"] = state.humidity
 
-        formatter.format_device_status(device_id, state_dict)
-
-        await client.close()
+            formatter.format_device_status(device_id, state_dict)
 
     except Exception as e:
         error(f"Failed to get device status: {e}")
@@ -181,9 +179,10 @@ async def watch_device_status(device_id: str, json_output: bool):
         device_id: Device identifier
         json_output: Whether to output JSON
     """
+    import time
+
     from ...client import AlnorClient
     from ...devices import DeviceType
-    import time
 
     config = get_config()
     devices = config.get("devices", {})
@@ -207,39 +206,44 @@ async def watch_device_status(device_id: str, json_output: bool):
     interval = config.get("output.watch_interval", 5)
 
     try:
-        client = AlnorClient()
-        device = await client.connect_device(host, device_id, device_type)
+        async with AlnorClient() as client:
+            await client.connect(device_id, host, device_type)
 
-        info(f"Watching {device_id} (refresh every {interval}s, press Ctrl+C to stop)")
-        print()
+            info(f"Watching {device_id} (refresh every {interval}s, press Ctrl+C to stop)")
+            print()
 
-        while True:
-            try:
-                state = await device.get_state()
+            while True:
+                try:
+                    state = await client.get_state(device_id)
 
-                formatter = get_formatter(force_json=json_output)
-                state_dict = {
-                    "name": device_id,
-                    "type": device_type_str,
-                    "mode": state.mode.name if hasattr(state, "mode") else "N/A",
-                    "speed": state.speed if hasattr(state, "speed") else 0,
-                }
+                    formatter = get_formatter(force_json=json_output)
+                    state_dict = {
+                        "name": device_id,
+                        "type": device_type_str,
+                        "mode": state.mode.name if hasattr(state, "mode") else "N/A",
+                        "speed": state.speed if hasattr(state, "speed") else 0,
+                    }
 
-                if hasattr(state, "indoor_temperature") and state.indoor_temperature is not None:
-                    state_dict["indoor_temp"] = state.indoor_temperature
-                if hasattr(state, "outdoor_temperature") and state.outdoor_temperature is not None:
-                    state_dict["outdoor_temp"] = state.outdoor_temperature
+                    if (
+                        hasattr(state, "indoor_temperature")
+                        and state.indoor_temperature is not None
+                    ):
+                        state_dict["indoor_temp"] = state.indoor_temperature
+                    if (
+                        hasattr(state, "outdoor_temperature")
+                        and state.outdoor_temperature is not None
+                    ):
+                        state_dict["outdoor_temp"] = state.outdoor_temperature
 
-                formatter.format_device_status(device_id, state_dict)
-                print()
+                    formatter.format_device_status(device_id, state_dict)
+                    print()
 
-                await asyncio.sleep(interval)
+                    await asyncio.sleep(interval)
 
-            except KeyboardInterrupt:
-                break
+                except KeyboardInterrupt:
+                    break
 
-        await client.close()
-        info("Stopped watching")
+            info("Stopped watching")
 
     except Exception as e:
         error(f"Failed to watch device: {e}")

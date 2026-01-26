@@ -1,6 +1,7 @@
 """Zone management and control example."""
 
 import asyncio
+
 from alnor_sdk import AlnorClient, ProductType
 
 

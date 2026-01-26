@@ -1,12 +1,12 @@
 """Zone management commands."""
 
 import asyncio
-from typing import List
+
 import typer
 
-from ..utils import error, success, info
-from ..formatters import get_formatter
 from ..config import get_config
+from ..formatters import get_formatter
+from ..utils import error, info, success
 
 app = typer.Typer(help="Manage zones")
 
@@ -191,7 +191,6 @@ async def control_zone_speed(zone_id: str, speed: int):
         error(f"Zone '{zone_id}' has no devices")
         raise typer.Exit(1)
 
-    client = AlnorClient()
     success_count = 0
     error_count = 0
 
@@ -202,26 +201,25 @@ async def control_zone_speed(zone_id: str, speed: int):
         "HumiditySensor": DeviceType.HUMIDITY_SENSOR,
     }
 
-    for device_id in device_ids:
-        if device_id not in devices_config:
-            error(f"Device '{device_id}' not found in configuration")
-            error_count += 1
-            continue
+    async with AlnorClient() as client:
+        for device_id in device_ids:
+            if device_id not in devices_config:
+                error(f"Device '{device_id}' not found in configuration")
+                error_count += 1
+                continue
 
-        device_config = devices_config[device_id]
-        host = device_config.get("host")
-        device_type_str = device_config.get("type", "HRU")
-        device_type = device_type_map.get(device_type_str, DeviceType.HEAT_RECOVERY_UNIT)
+            device_config = devices_config[device_id]
+            host = device_config.get("host")
+            device_type_str = device_config.get("type", "HRU")
+            device_type = device_type_map.get(device_type_str, DeviceType.HEAT_RECOVERY_UNIT)
 
-        try:
-            device = await client.connect_device(host, device_id, device_type)
-            await device.set_speed(speed)
-            success_count += 1
-        except Exception as e:
-            error(f"Failed to set speed for '{device_id}': {e}")
-            error_count += 1
-
-    await client.close()
+            try:
+                await client.connect(device_id, host, device_type)
+                await client.set_speed(device_id, speed)
+                success_count += 1
+            except Exception as e:
+                error(f"Failed to set speed for '{device_id}': {e}")
+                error_count += 1
 
     if success_count > 0:
         success(f"Set speed to {speed}% for {success_count} device(s)")

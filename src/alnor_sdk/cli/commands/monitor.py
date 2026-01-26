@@ -1,13 +1,14 @@
 """Real-time monitoring command."""
 
 import asyncio
+
 import typer
 from rich.live import Live
-from rich.table import Table
 from rich.panel import Panel
+from rich.table import Table
 
-from ..utils import error, get_console
 from ..config import get_config
+from ..utils import error, get_console
 
 
 def monitor_command(
@@ -57,90 +58,90 @@ async def monitor_device(device_id: str, interval: int):
     device_type = device_type_map.get(device_type_str, DeviceType.HEAT_RECOVERY_UNIT)
 
     try:
-        client = AlnorClient()
-        device = await client.connect_device(host, device_id, device_type)
+        async with AlnorClient() as client:
+            await client.connect(device_id, host, device_type)
 
-        with Live(console=console, refresh_per_second=2) as live:
-            while True:
-                try:
-                    state = await device.get_state()
+            with Live(console=console, refresh_per_second=2) as live:
+                while True:
+                    try:
+                        state = await client.get_state(device_id)
 
-                    # Build Rich display
-                    table = Table(show_header=False, box=None, padding=(0, 2))
-                    table.add_column(style="bold cyan", width=20)
-                    table.add_column(style="white")
+                        # Build Rich display
+                        table = Table(show_header=False, box=None, padding=(0, 2))
+                        table.add_column(style="bold cyan", width=20)
+                        table.add_column(style="white")
 
-                    # Speed bar
-                    speed = state.speed if hasattr(state, "speed") else 0
-                    speed_bar = "█" * (speed // 5) + "░" * (20 - speed // 5)
-                    table.add_row("Speed:", f"{speed_bar} {speed}%")
+                        # Speed bar
+                        speed = state.speed if hasattr(state, "speed") else 0
+                        speed_bar = "█" * (speed // 5) + "░" * (20 - speed // 5)
+                        table.add_row("Speed:", f"{speed_bar} {speed}%")
 
-                    # Mode
-                    mode = state.mode.name if hasattr(state, "mode") else "N/A"
-                    table.add_row("Mode:", mode)
+                        # Mode
+                        mode = state.mode.name if hasattr(state, "mode") else "N/A"
+                        table.add_row("Mode:", mode)
 
-                    # Temperatures
-                    if (
-                        hasattr(state, "indoor_temperature")
-                        and state.indoor_temperature is not None
-                    ):
-                        table.add_row("Indoor Temp:", f"{state.indoor_temperature}°C")
-                    if (
-                        hasattr(state, "outdoor_temperature")
-                        and state.outdoor_temperature is not None
-                    ):
-                        table.add_row("Outdoor Temp:", f"{state.outdoor_temperature}°C")
-                    if (
-                        hasattr(state, "exhaust_temperature")
-                        and state.exhaust_temperature is not None
-                    ):
-                        table.add_row("Exhaust Temp:", f"{state.exhaust_temperature}°C")
-                    if (
-                        hasattr(state, "supply_temperature")
-                        and state.supply_temperature is not None
-                    ):
-                        table.add_row("Supply Temp:", f"{state.supply_temperature}°C")
+                        # Temperatures
+                        if (
+                            hasattr(state, "indoor_temperature")
+                            and state.indoor_temperature is not None
+                        ):
+                            table.add_row("Indoor Temp:", f"{state.indoor_temperature}°C")
+                        if (
+                            hasattr(state, "outdoor_temperature")
+                            and state.outdoor_temperature is not None
+                        ):
+                            table.add_row("Outdoor Temp:", f"{state.outdoor_temperature}°C")
+                        if (
+                            hasattr(state, "exhaust_temperature")
+                            and state.exhaust_temperature is not None
+                        ):
+                            table.add_row("Exhaust Temp:", f"{state.exhaust_temperature}°C")
+                        if (
+                            hasattr(state, "supply_temperature")
+                            and state.supply_temperature is not None
+                        ):
+                            table.add_row("Supply Temp:", f"{state.supply_temperature}°C")
 
-                    # Sensors
-                    if hasattr(state, "co2") and state.co2 is not None:
-                        table.add_row("CO2:", f"{state.co2} ppm")
-                    if hasattr(state, "humidity") and state.humidity is not None:
-                        table.add_row("Humidity:", f"{state.humidity}%")
+                        # Sensors
+                        if hasattr(state, "co2") and state.co2 is not None:
+                            table.add_row("CO2:", f"{state.co2} ppm")
+                        if hasattr(state, "humidity") and state.humidity is not None:
+                            table.add_row("Humidity:", f"{state.humidity}%")
 
-                    # Filter status
-                    if (
-                        hasattr(state, "filter_days_remaining")
-                        and state.filter_days_remaining is not None
-                    ):
-                        table.add_row("Filter:", f"{state.filter_days_remaining} days remaining")
+                        # Filter status
+                        if (
+                            hasattr(state, "filter_days_remaining")
+                            and state.filter_days_remaining is not None
+                        ):
+                            table.add_row(
+                                "Filter:", f"{state.filter_days_remaining} days remaining"
+                            )
 
-                    panel = Panel(
-                        table,
-                        title=f"[bold white]{device_id}[/bold white] - Live Monitor",
-                        subtitle=f"[dim]Refreshing every {interval}s - Press Ctrl+C to stop[/dim]",
-                        border_style="blue",
-                    )
+                        panel = Panel(
+                            table,
+                            title=f"[bold white]{device_id}[/bold white] - Live Monitor",
+                            subtitle=f"[dim]Refreshing every {interval}s - Press Ctrl+C to stop[/dim]",
+                            border_style="blue",
+                        )
 
-                    live.update(panel)
-                    await asyncio.sleep(interval)
+                        live.update(panel)
+                        await asyncio.sleep(interval)
 
-                except KeyboardInterrupt:
-                    break
-                except Exception as e:
-                    # Continue monitoring even if there's an error
-                    error_panel = Panel(
-                        f"[red]Error: {e}[/red]\n\nRetrying...",
-                        title=f"[bold white]{device_id}[/bold white]",
-                        border_style="red",
-                    )
-                    live.update(error_panel)
-                    await asyncio.sleep(interval)
+                    except KeyboardInterrupt:
+                        break
+                    except Exception as e:
+                        # Continue monitoring even if there's an error
+                        error_panel = Panel(
+                            f"[red]Error: {e}[/red]\n\nRetrying...",
+                            title=f"[bold white]{device_id}[/bold white]",
+                            border_style="red",
+                        )
+                        live.update(error_panel)
+                        await asyncio.sleep(interval)
 
-        await client.close()
-        console.print("\n[green]Monitoring stopped[/green]")
+            console.print("\n[green]Monitoring stopped[/green]")
 
     except KeyboardInterrupt:
-        await client.close()
         console.print("\n[green]Monitoring stopped[/green]")
     except Exception as e:
         error(f"Failed to start monitoring: {e}")

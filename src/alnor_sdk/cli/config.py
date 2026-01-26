@@ -1,9 +1,9 @@
 """Configuration file management."""
 
+import json
 import os
 from pathlib import Path
 from typing import Any, Optional
-import json
 
 
 class Config:
@@ -43,15 +43,15 @@ class Config:
             return self._default_config()
 
         try:
-            with open(self.path, "r") as f:
-                return json.load(f)
+            with open(self.path, "r", encoding="utf-8") as f:
+                return json.load(f)  # type: ignore[no-any-return]
         except (json.JSONDecodeError, IOError):
             return self._default_config()
 
     def save(self) -> None:
         """Save configuration to file."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "w") as f:
+        with open(self.path, "w", encoding="utf-8") as f:
             json.dump(self.data, f, indent=2)
 
     def get(self, key: str, default: Any = None) -> Any:
@@ -65,7 +65,7 @@ class Config:
             Configuration value
         """
         keys = key.split(".")
-        value = self.data
+        value: Any = self.data
         for k in keys:
             if isinstance(value, dict):
                 value = value.get(k)

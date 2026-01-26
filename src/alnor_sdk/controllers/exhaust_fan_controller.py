@@ -1,7 +1,9 @@
 """Controller for exhaust fan devices."""
 
 import logging
-from ..models import DeviceState, VentilationMode, ExhaustFanRegister
+from typing import cast
+
+from ..models import DeviceState, ExhaustFanRegister, VentilationMode
 from .base_controller import BaseDeviceController
 
 logger = logging.getLogger(__name__)
@@ -66,13 +68,13 @@ class ExhaustFanController(BaseDeviceController):
             if speed == 0:
                 mode_value = 0
             elif speed <= 25:
-                mode_value = VentilationMode.AWAY.mode_value
+                mode_value = cast(int, VentilationMode.AWAY.mode_value)
             elif speed <= 50:
-                mode_value = VentilationMode.HOME.mode_value
+                mode_value = cast(int, VentilationMode.HOME.mode_value)
             elif speed <= 75:
-                mode_value = VentilationMode.AUTO.mode_value
+                mode_value = cast(int, VentilationMode.AUTO.mode_value)
             else:
-                mode_value = VentilationMode.PARTY.mode_value
+                mode_value = cast(int, VentilationMode.PARTY.mode_value)
 
             await self.modbus_client.write_register(
                 ExhaustFanRegister.VENTILATION_SPEED_SET, mode_value

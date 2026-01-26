@@ -7,7 +7,11 @@ meaning both the if and else branches get proper type information.
 Requires Python 3.13+ for native TypeIs support.
 """
 
-from typing import TypeIs
+from typing import TYPE_CHECKING, TypeIs
+
+if TYPE_CHECKING:
+    from .communication.alnor_cloud_api import AlnorCloudApi
+    from .communication.modbus_client import ModbusClient
 
 
 def is_modbus_client(client: object) -> TypeIs["ModbusClient"]:
@@ -36,7 +40,7 @@ def is_modbus_client(client: object) -> TypeIs["ModbusClient"]:
     return hasattr(client, "pymodbus_client") and hasattr(client, "host")
 
 
-def is_cloud_client(client: object) -> TypeIs["CloudClient"]:
+def is_cloud_client(client: object) -> TypeIs["AlnorCloudApi"]:
     """Narrow client type to CloudClient.
 
     Type guard that checks if a client is a CloudClient instance.

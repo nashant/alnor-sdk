@@ -1,17 +1,12 @@
 """Modbus TCP client for Alnor devices."""
 
-import asyncio
 import logging
-from typing import List, Optional
+from typing import List
+
 from pymodbus.client import AsyncModbusTcpClient
 from pymodbus.exceptions import ModbusException
 
-from ..exceptions import (
-    ConnectionError,
-    RegisterReadError,
-    RegisterWriteError,
-    CommandTimeoutError,
-)
+from ..exceptions import ConnectionError, RegisterReadError, RegisterWriteError
 from ..utils.conversions import holding_register_to_modbus_address
 
 logger = logging.getLogger(__name__)

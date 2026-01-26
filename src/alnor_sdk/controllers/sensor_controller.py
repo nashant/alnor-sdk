@@ -1,12 +1,13 @@
 """Controller for sensor devices (CO2 and humidity)."""
 
 import logging
+
 from ..models import (
-    DeviceState,
-    VentilationMode,
-    ProductType,
     Co2SensorRegister,
+    DeviceState,
     HumiditySensorRegister,
+    ProductType,
+    VentilationMode,
 )
 from ..utils.conversions import raw_temp_to_celsius
 from .base_controller import BaseDeviceController

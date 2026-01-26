@@ -46,8 +46,8 @@ Example (Cloud API):
     ```
 """
 
-from .modbus_client import ModbusClient
 from .alnor_cloud_api import AlnorCloudApi
 from .cloud_client import CloudClient
+from .modbus_client import ModbusClient
 
 __all__ = ["ModbusClient", "AlnorCloudApi", "CloudClient"]

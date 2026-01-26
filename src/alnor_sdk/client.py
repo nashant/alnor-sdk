@@ -3,6 +3,7 @@
 import asyncio
 import logging
 from typing import Dict, List, Optional
+
 from .communication import ModbusClient
 from .controllers import (
     BaseDeviceController,
@@ -10,9 +11,9 @@ from .controllers import (
     HeatRecoveryUnitController,
     SensorController,
 )
+from .exceptions import DeviceNotFoundError
 from .models import Device, DeviceState, ProductType, VentilationMode, Zone
 from .services.product_service import ProductService
-from .exceptions import DeviceNotFoundError
 
 logger = logging.getLogger(__name__)
 
@@ -198,7 +199,7 @@ class AlnorClient:
         if device.product_type == ProductType.EXHAUST_FAN:
             return ExhaustFanController(client, device)
         elif device.product_type == ProductType.HEAT_RECOVERY_UNIT:
-            return HeatRecoveryUnitController(client, device)
+            return HeatRecoveryUnitController(client, device.device_id, device.product_type)  # type: ignore[return-value]
         elif device.product_type in (
             ProductType.CO2_SENSOR_VMI,
             ProductType.CO2_SENSOR_VMS,

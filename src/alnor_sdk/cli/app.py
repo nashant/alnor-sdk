@@ -1,8 +1,9 @@
 """Main CLI application."""
 
 import typer
+
 from . import __version__
-from .commands import device, control, zone
+from .commands import control, device, zone
 from .commands.monitor import monitor_command
 
 app = typer.Typer(

@@ -5,7 +5,7 @@ from io import StringIO
 
 import pytest
 
-from alnor_sdk.cli.utils import is_terminal, get_console, error, success, info
+from alnor_sdk.cli.utils import error, get_console, info, is_terminal, success
 
 
 def test_is_terminal_tty(monkeypatch):

@@ -1,8 +1,8 @@
 """Base controller for Alnor devices."""
 
+import logging
 from abc import ABC, abstractmethod
 from typing import Optional
-import logging
 
 from ..communication import ModbusClient
 from ..models import Device, DeviceState, ProductType

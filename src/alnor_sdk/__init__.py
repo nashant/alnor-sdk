@@ -31,6 +31,16 @@ Example:
 __version__ = "0.1.0"
 
 from .client import AlnorClient
+from .exceptions import (
+    AlnorException,
+    CommandTimeoutError,
+    ConnectionError,
+    DeviceNotFoundError,
+    InvalidResponseError,
+    ProtocolError,
+    RegisterReadError,
+    RegisterWriteError,
+)
 from .models import (
     Device,
     DeviceState,
@@ -38,16 +48,6 @@ from .models import (
     ProductType,
     VentilationMode,
     Zone,
-)
-from .exceptions import (
-    AlnorException,
-    ConnectionError,
-    DeviceNotFoundError,
-    CommandTimeoutError,
-    InvalidResponseError,
-    ProtocolError,
-    RegisterReadError,
-    RegisterWriteError,
 )
 
 __all__ = [
