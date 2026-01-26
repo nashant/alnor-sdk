@@ -25,9 +25,7 @@ class AlnorCLI:
             )
             print(f"Using {result.stdout.strip()}")
         except (subprocess.CalledProcessError, FileNotFoundError):
-            raise RuntimeError(
-                "Alnor CLI not found. Install with: pip install alnor-sdk[cli]"
-            )
+            raise RuntimeError("Alnor CLI not found. Install with: pip install alnor-sdk[cli]")
 
     def _run_command(self, args: List[str], json_output: bool = False) -> str:
         """Run CLI command and return output.
@@ -60,9 +58,7 @@ class AlnorCLI:
         output = self._run_command(["device", "list"], json_output=True)
         return json.loads(output) if output else []
 
-    def connect_device(
-        self, host: str, device_id: str, device_type: str = "HRU"
-    ) -> None:
+    def connect_device(self, host: str, device_id: str, device_type: str = "HRU") -> None:
         """Connect to a device.
 
         Args:
@@ -70,9 +66,7 @@ class AlnorCLI:
             device_id: Device identifier
             device_type: Device type (HRU, ExhaustFan, etc.)
         """
-        self._run_command(
-            ["device", "connect", host, device_id, "--type", device_type]
-        )
+        self._run_command(["device", "connect", host, device_id, "--type", device_type])
 
     def get_device_status(self, device_id: str) -> Dict[str, Any]:
         """Get device status.
@@ -83,9 +77,7 @@ class AlnorCLI:
         Returns:
             Device status dictionary
         """
-        output = self._run_command(
-            ["device", "status", device_id], json_output=True
-        )
+        output = self._run_command(["device", "status", device_id], json_output=True)
         return json.loads(output)
 
     def set_speed(self, device_id: str, speed: int) -> None:

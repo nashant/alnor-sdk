@@ -116,7 +116,7 @@ async def main():
             print("\nReading current device state...")
             state = await controller.get_state()
             print(f"✓ Current state:")
-            mode_display = state.mode.value if hasattr(state.mode, 'value') else str(state.mode)
+            mode_display = state.mode.value if hasattr(state.mode, "value") else str(state.mode)
             print(f"  Mode: {mode_display.upper()}")
             print(f"  Speed: {state.speed}%")
             print(f"  Exhaust fan: {state.exhaust_fan_speed}%")
@@ -149,7 +149,7 @@ async def main():
             print(f"\nReading state after change...")
             state = await controller.get_state()
             print(f"✓ New state:")
-            mode_display = state.mode.value if hasattr(state.mode, 'value') else str(state.mode)
+            mode_display = state.mode.value if hasattr(state.mode, "value") else str(state.mode)
             print(f"  Mode: {mode_display.upper()}")
             print(f"  Speed: {state.speed}%")
 
@@ -188,6 +188,7 @@ async def main():
     except Exception as e:
         print(f"\n✗ Unexpected error: {e}")
         import traceback
+
         traceback.print_exc()
         sys.exit(1)
 

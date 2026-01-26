@@ -13,13 +13,11 @@ async def main():
         device1 = await client.connect(
             device_id="living_room",
             host="192.168.1.100",
-            product_type=ProductType.HEAT_RECOVERY_UNIT
+            product_type=ProductType.HEAT_RECOVERY_UNIT,
         )
 
         device2 = await client.connect(
-            device_id="bedroom",
-            host="192.168.1.101",
-            product_type=ProductType.EXHAUST_FAN
+            device_id="bedroom", host="192.168.1.101", product_type=ProductType.EXHAUST_FAN
         )
 
         print(f"Connected to {device1.device_id} and {device2.device_id}")

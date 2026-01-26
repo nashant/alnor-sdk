@@ -13,6 +13,7 @@ class Zone(BaseModel):
         name: Zone name
         device_ids: List of device IDs in this zone
     """
+
     zone_id: str = Field(..., description="Unique zone identifier")
     name: str = Field(..., description="Zone name")
     device_ids: list[str] = Field(default_factory=list, description="Device IDs in zone")

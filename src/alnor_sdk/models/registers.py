@@ -5,6 +5,7 @@ from enum import IntEnum
 
 class ExhaustFanRegister(IntEnum):
     """Modbus register addresses for exhaust fan devices."""
+
     FAN_SPEED = 41001
     VENTILATION_SPEED = 41003
     VENTILATION_SPEED_SET = 41051
@@ -12,6 +13,7 @@ class ExhaustFanRegister(IntEnum):
 
 class HeatRecoveryUnitRegister(IntEnum):
     """Modbus register addresses for heat recovery units."""
+
     # Speed registers
     VENTILATION_SPEED = 41000
     VENTILATION_SPEED_SET = 41500
@@ -55,10 +57,12 @@ class HeatRecoveryUnitRegister(IntEnum):
 
 class Co2SensorRegister(IntEnum):
     """Modbus register addresses for CO2 sensors."""
+
     CO2 = 41000
 
 
 class HumiditySensorRegister(IntEnum):
     """Modbus register addresses for humidity sensors."""
+
     AMBIENT_TEMPERATURE = 41000
     AMBIENT_HUMIDITY = 41001

@@ -24,9 +24,7 @@ class ExhaustFanController(BaseDeviceController):
         """
         try:
             # Read fan speed and ventilation speed
-            fan_speed = await self.modbus_client.read_register(
-                ExhaustFanRegister.FAN_SPEED
-            )
+            fan_speed = await self.modbus_client.read_register(ExhaustFanRegister.FAN_SPEED)
             ventilation_speed = await self.modbus_client.read_register(
                 ExhaustFanRegister.VENTILATION_SPEED
             )

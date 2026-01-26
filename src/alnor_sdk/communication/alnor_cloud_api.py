@@ -41,10 +41,7 @@ class AlnorCloudApi:
     }
 
     def __init__(
-        self,
-        username: Optional[str] = None,
-        password: Optional[str] = None,
-        timeout: float = 10.0
+        self, username: Optional[str] = None, password: Optional[str] = None, timeout: float = 10.0
     ):
         """Initialize cloud client.
 
@@ -182,10 +179,12 @@ class AlnorCloudApi:
             raise ConnectionError("Client not connected")
 
         url = f"{self.BASE_URL}/user/auth"
-        params = self._get_params({
-            "username": self.username,
-            "password": self.password,
-        })
+        params = self._get_params(
+            {
+                "username": self.username,
+                "password": self.password,
+            }
+        )
 
         try:
             async with self._session.post(
@@ -202,9 +201,7 @@ class AlnorCloudApi:
                 # Check for API error
                 if "error" in data:
                     error_code = data["error"]
-                    message = self.ERROR_MESSAGES.get(
-                        error_code, f"Unknown error {error_code}"
-                    )
+                    message = self.ERROR_MESSAGES.get(error_code, f"Unknown error {error_code}")
                     raise CloudAuthenticationError(error_code, message)
 
                 # Extract session ID
@@ -284,10 +281,7 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/bridge/updateName"
-        params = self._get_params({
-            "bridgeId": bridge_id,
-            "name": name
-        })
+        params = self._get_params({"bridgeId": bridge_id, "name": name})
 
         return await self._make_request("post", url, params, "Update bridge name request")
 
@@ -310,10 +304,7 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/device/updateName"
-        params = self._get_params({
-            "deviceId": device_id,
-            "name": name
-        })
+        params = self._get_params({"deviceId": device_id, "name": name})
 
         return await self._make_request("post", url, params, "Update device name request")
 
@@ -342,10 +333,12 @@ class AlnorCloudApi:
 
         # Initiate read operation
         url = f"{self.BASE_URL}/device/data/get"
-        params = self._get_params({
-            "deviceId": device_id,
-            "registers": ",".join(map(str, registers)),
-        })
+        params = self._get_params(
+            {
+                "deviceId": device_id,
+                "registers": ",".join(map(str, registers)),
+            }
+        )
 
         try:
             async with self._session.post(
@@ -401,10 +394,12 @@ class AlnorCloudApi:
         from ..utils.constants import DEFAULT_POLLING_INTERVAL
 
         url = f"{self.BASE_URL}/{status_url_path}"
-        params = self._get_params({
-            "deviceId": device_id,
-            "statusId": status_id,
-        })
+        params = self._get_params(
+            {
+                "deviceId": device_id,
+                "statusId": status_id,
+            }
+        )
 
         for attempt in range(max_attempts):
             await asyncio.sleep(DEFAULT_POLLING_INTERVAL)
@@ -451,6 +446,7 @@ class AlnorCloudApi:
             CommandTimeoutError: If operation doesn't complete
             ConnectionError: If request fails
         """
+
         def parse_read_result(data: Dict[str, Any]) -> Dict[str, int]:
             """Parse read operation result data."""
             result_data = data.get("data", [])
@@ -498,11 +494,13 @@ class AlnorCloudApi:
 
         # Initiate write operation
         url = f"{self.BASE_URL}/device/data/set"
-        params = self._get_params({
-            "deviceId": device_id,
-            "register": str(register),
-            "values": str(value),
-        })
+        params = self._get_params(
+            {
+                "deviceId": device_id,
+                "register": str(register),
+                "values": str(value),
+            }
+        )
 
         try:
             async with self._session.post(
@@ -527,9 +525,7 @@ class AlnorCloudApi:
         # Poll for completion
         await self._poll_write_status(device_id, status_id, max_attempts)
 
-    async def _poll_write_status(
-        self, device_id: str, status_id: str, max_attempts: int
-    ) -> None:
+    async def _poll_write_status(self, device_id: str, status_id: str, max_attempts: int) -> None:
         """Poll for write operation completion.
 
         Args:
@@ -568,10 +564,7 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/bridge/zone/create"
-        params = self._get_params({
-            "bridgeId": bridge_id,
-            "name": name
-        })
+        params = self._get_params({"bridgeId": bridge_id, "name": name})
 
         return await self._make_request("post", url, params, "Create zone request")
 
@@ -591,9 +584,7 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/bridge/zone/list"
-        params = self._get_params({
-            "bridgeId": bridge_id
-        })
+        params = self._get_params({"bridgeId": bridge_id})
 
         data = await self._make_request("get", url, params, "List zones request")
         return data.get("zones", [])
@@ -616,11 +607,7 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/bridge/zone/update"
-        params = self._get_params({
-            "bridgeId": bridge_id,
-            "zoneId": zone_id,
-            "name": name
-        })
+        params = self._get_params({"bridgeId": bridge_id, "zoneId": zone_id, "name": name})
 
         return await self._make_request("post", url, params, "Update zone request")
 
@@ -641,10 +628,7 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/bridge/zone/delete"
-        params = self._get_params({
-            "bridgeId": bridge_id,
-            "zoneId": zone_id
-        })
+        params = self._get_params({"bridgeId": bridge_id, "zoneId": zone_id})
 
         return await self._make_request("post", url, params, "Delete zone request")
 
@@ -665,9 +649,6 @@ class AlnorCloudApi:
             raise ConnectionError("Not authenticated - call login() first")
 
         url = f"{self.BASE_URL}/device/zone/set"
-        params = self._get_params({
-            "deviceId": device_id,
-            "zoneId": zone_id
-        })
+        params = self._get_params({"deviceId": device_id, "zoneId": zone_id})
 
         return await self._make_request("post", url, params, "Set device zone request")

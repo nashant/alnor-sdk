@@ -66,9 +66,7 @@ class AlnorClient:
         """Async context manager exit."""
         await self.disconnect_all()
 
-    async def discover_devices(
-        self, hosts: List[str], port: int = 502
-    ) -> List[Device]:
+    async def discover_devices(self, hosts: List[str], port: int = 502) -> List[Device]:
         """Discover Alnor devices on the network.
 
         This method attempts to connect to each host and identify devices
@@ -118,9 +116,7 @@ class AlnorClient:
         logger.info(f"Discovery complete: found {len(discovered)} device(s)")
         return discovered
 
-    async def connect(
-        self, device_id: str, host: str, product_type: ProductType
-    ) -> Device:
+    async def connect(self, device_id: str, host: str, product_type: ProductType) -> Device:
         """Connect to a specific device.
 
         Args:
@@ -189,9 +185,7 @@ class AlnorClient:
             except Exception as e:
                 logger.error(f"Error disconnecting from {device_id}: {e}")
 
-    def _create_controller(
-        self, client: ModbusClient, device: Device
-    ) -> BaseDeviceController:
+    def _create_controller(self, client: ModbusClient, device: Device) -> BaseDeviceController:
         """Create appropriate controller for device type.
 
         Args:

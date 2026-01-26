@@ -10,6 +10,7 @@ class VentilationMode(str, Enum):
     Mode values represent the Modbus register values used by different devices.
     Multiple register values may map to the same logical mode.
     """
+
     STANDBY = "standby"
     AWAY = "away"
     HOME = "home"
@@ -76,6 +77,7 @@ class VentilationMode(str, Enum):
 
 class ProductType(str, Enum):
     """Product types for Alnor devices."""
+
     EXHAUST_FAN = "exhaust_fan"
     HEAT_RECOVERY_UNIT = "heat_recovery_unit"
     CO2_SENSOR_VMI = "co2_sensor_vmi"
@@ -90,8 +92,12 @@ class ProductType(str, Enum):
         return {
             ProductType.EXHAUST_FAN: ["0001c844"],
             ProductType.HEAT_RECOVERY_UNIT: [
-                "0001c89f", "0001c84f", "0001c88e",
-                "0001c8a0", "0001c892", "0001c8a1"
+                "0001c89f",
+                "0001c84f",
+                "0001c88e",
+                "0001c8a0",
+                "0001c892",
+                "0001c8a1",
             ],
             ProductType.CO2_SENSOR_VMI: ["0001c86c"],
             ProductType.CO2_SENSOR_VMS: ["0001c845"],

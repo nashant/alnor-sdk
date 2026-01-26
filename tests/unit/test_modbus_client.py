@@ -123,9 +123,7 @@ class TestModbusClientReadOperations:
         mock_response = MagicMock()
         mock_response.isError.return_value = False
         mock_response.registers = [235, 180, 50]
-        mock_pymodbus_client.read_holding_registers = AsyncMock(
-            return_value=mock_response
-        )
+        mock_pymodbus_client.read_holding_registers = AsyncMock(return_value=mock_response)
 
         with patch(
             "alnor_sdk.communication.modbus_client.AsyncModbusTcpClient",
@@ -142,16 +140,12 @@ class TestModbusClientReadOperations:
             )
 
     @pytest.mark.asyncio
-    async def test_read_holding_registers_address_conversion(
-        self, mock_pymodbus_client
-    ):
+    async def test_read_holding_registers_address_conversion(self, mock_pymodbus_client):
         """Test that holding register addresses are converted correctly."""
         mock_response = MagicMock()
         mock_response.isError.return_value = False
         mock_response.registers = [100]
-        mock_pymodbus_client.read_holding_registers = AsyncMock(
-            return_value=mock_response
-        )
+        mock_pymodbus_client.read_holding_registers = AsyncMock(return_value=mock_response)
 
         with patch(
             "alnor_sdk.communication.modbus_client.AsyncModbusTcpClient",
@@ -173,9 +167,7 @@ class TestModbusClientReadOperations:
         mock_response = MagicMock()
         mock_response.isError.return_value = False
         mock_response.registers = [235]
-        mock_pymodbus_client.read_holding_registers = AsyncMock(
-            return_value=mock_response
-        )
+        mock_pymodbus_client.read_holding_registers = AsyncMock(return_value=mock_response)
 
         with patch(
             "alnor_sdk.communication.modbus_client.AsyncModbusTcpClient",
@@ -201,9 +193,7 @@ class TestModbusClientReadOperations:
         """Test read operation with Modbus error."""
         mock_response = MagicMock()
         mock_response.isError.return_value = True
-        mock_pymodbus_client.read_holding_registers = AsyncMock(
-            return_value=mock_response
-        )
+        mock_pymodbus_client.read_holding_registers = AsyncMock(return_value=mock_response)
 
         with patch(
             "alnor_sdk.communication.modbus_client.AsyncModbusTcpClient",

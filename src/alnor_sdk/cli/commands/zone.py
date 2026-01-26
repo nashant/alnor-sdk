@@ -21,11 +21,13 @@ def zone_list(
 
     zone_list_data = []
     for zone_id, zone_data in zones.items():
-        zone_list_data.append({
-            "zone_id": zone_id,
-            "name": zone_data.get("name", zone_id),
-            "devices": zone_data.get("devices", []),
-        })
+        zone_list_data.append(
+            {
+                "zone_id": zone_id,
+                "name": zone_data.get("name", zone_id),
+                "devices": zone_data.get("devices", []),
+            }
+        )
 
     formatter = get_formatter(force_json=json_output)
     formatter.format_zone_list(zone_list_data)

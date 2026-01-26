@@ -25,14 +25,16 @@ def device_list(
     # Get saved devices from config
     devices = []
     for device_id, device_data in config.get("devices", {}).items():
-        devices.append({
-            "device_id": device_id,
-            "name": device_data.get("name", device_id),
-            "type": device_data.get("type", "Unknown"),
-            "host": device_data.get("host", ""),
-            "connected": False,  # TODO: Check actual connection status
-            "speed": None,
-        })
+        devices.append(
+            {
+                "device_id": device_id,
+                "name": device_data.get("name", device_id),
+                "type": device_data.get("type", "Unknown"),
+                "host": device_data.get("host", ""),
+                "connected": False,  # TODO: Check actual connection status
+                "speed": None,
+            }
+        )
 
     formatter.format_device_list(devices)
 

@@ -80,13 +80,25 @@ async def monitor_device(device_id: str, interval: int):
                     table.add_row("Mode:", mode)
 
                     # Temperatures
-                    if hasattr(state, "indoor_temperature") and state.indoor_temperature is not None:
+                    if (
+                        hasattr(state, "indoor_temperature")
+                        and state.indoor_temperature is not None
+                    ):
                         table.add_row("Indoor Temp:", f"{state.indoor_temperature}°C")
-                    if hasattr(state, "outdoor_temperature") and state.outdoor_temperature is not None:
+                    if (
+                        hasattr(state, "outdoor_temperature")
+                        and state.outdoor_temperature is not None
+                    ):
                         table.add_row("Outdoor Temp:", f"{state.outdoor_temperature}°C")
-                    if hasattr(state, "exhaust_temperature") and state.exhaust_temperature is not None:
+                    if (
+                        hasattr(state, "exhaust_temperature")
+                        and state.exhaust_temperature is not None
+                    ):
                         table.add_row("Exhaust Temp:", f"{state.exhaust_temperature}°C")
-                    if hasattr(state, "supply_temperature") and state.supply_temperature is not None:
+                    if (
+                        hasattr(state, "supply_temperature")
+                        and state.supply_temperature is not None
+                    ):
                         table.add_row("Supply Temp:", f"{state.supply_temperature}°C")
 
                     # Sensors
@@ -96,7 +108,10 @@ async def monitor_device(device_id: str, interval: int):
                         table.add_row("Humidity:", f"{state.humidity}%")
 
                     # Filter status
-                    if hasattr(state, "filter_days_remaining") and state.filter_days_remaining is not None:
+                    if (
+                        hasattr(state, "filter_days_remaining")
+                        and state.filter_days_remaining is not None
+                    ):
                         table.add_row("Filter:", f"{state.filter_days_remaining} days remaining")
 
                     panel = Panel(

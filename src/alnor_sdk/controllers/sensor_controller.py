@@ -40,9 +40,7 @@ class SensorController(BaseDeviceController):
             # Read appropriate sensor based on product type
             if self.product_type in (ProductType.CO2_SENSOR_VMI, ProductType.CO2_SENSOR_VMS):
                 # Read CO2 level
-                co2_level = await self.modbus_client.read_register(
-                    Co2SensorRegister.CO2
-                )
+                co2_level = await self.modbus_client.read_register(Co2SensorRegister.CO2)
                 state.co2_level = co2_level
                 logger.debug(f"CO2 sensor reading: {co2_level} ppm")
 
@@ -63,9 +61,7 @@ class SensorController(BaseDeviceController):
 
                 state.temperature = temperature
                 state.humidity = float(humidity)
-                logger.debug(
-                    f"Humidity sensor reading: {temperature}°C, {humidity}% RH"
-                )
+                logger.debug(f"Humidity sensor reading: {temperature}°C, {humidity}% RH")
 
             return state
 

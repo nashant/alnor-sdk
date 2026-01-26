@@ -17,6 +17,7 @@ class Device(BaseModel):
         zone_id: Optional zone identifier this device belongs to
         is_bridge: Whether this is a bridge device
     """
+
     device_id: str = Field(..., description="Unique device identifier")
     product_id: str = Field(..., description="Product model identifier")
     product_type: ProductType = Field(..., description="Type of product")
@@ -27,6 +28,7 @@ class Device(BaseModel):
 
     class Config:
         """Pydantic model configuration."""
+
         use_enum_values = True
 
 
@@ -56,6 +58,7 @@ class DeviceState(BaseModel):
         fault_status: Fault status code
         fault_code: Detailed fault code
     """
+
     device_id: str = Field(..., description="Device identifier")
     speed: int = Field(default=0, ge=0, le=100, description="Ventilation speed percentage")
     mode: VentilationMode = Field(default=VentilationMode.NOTHING, description="Operating mode")
@@ -67,8 +70,12 @@ class DeviceState(BaseModel):
     humidity: Optional[float] = Field(default=None, description="Humidity percentage")
 
     # Heat recovery unit specific
-    fan_speed_percentage: Optional[int] = Field(default=None, description="Overall fan speed percentage")
-    exhaust_fan_speed: Optional[int] = Field(default=None, description="Exhaust fan speed percentage")
+    fan_speed_percentage: Optional[int] = Field(
+        default=None, description="Overall fan speed percentage"
+    )
+    exhaust_fan_speed: Optional[int] = Field(
+        default=None, description="Exhaust fan speed percentage"
+    )
     supply_fan_speed: Optional[int] = Field(default=None, description="Supply fan speed percentage")
     indoor_temperature: Optional[float] = Field(default=None, description="Indoor temperature")
     outdoor_temperature: Optional[float] = Field(default=None, description="Outdoor temperature")
@@ -84,4 +91,5 @@ class DeviceState(BaseModel):
 
     class Config:
         """Pydantic model configuration."""
+
         use_enum_values = True

@@ -11,7 +11,6 @@ from alnor_sdk.communication.cloud_client import CloudClient
 from alnor_sdk.communication.modbus_client import ModbusClient
 from alnor_sdk.models import Device
 
-
 # ============================================================================
 # Test Markers
 # ============================================================================
@@ -20,9 +19,7 @@ from alnor_sdk.models import Device
 def pytest_configure(config):
     """Configure custom pytest markers."""
     config.addinivalue_line("markers", "unit: Unit tests (no external dependencies)")
-    config.addinivalue_line(
-        "markers", "integration: Integration tests (requires device/network)"
-    )
+    config.addinivalue_line("markers", "integration: Integration tests (requires device/network)")
     config.addinivalue_line("markers", "slow: Tests that take significant time")
 
 

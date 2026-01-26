@@ -14,6 +14,7 @@ class Product(BaseModel):
         code: Product type code (ventilation_unit, wtw, co2_sensor_vms, etc.)
         product_type: Categorized product type
     """
+
     product_id: str = Field(..., description="Unique product identifier")
     name: str = Field(..., description="Human-readable product name")
     name_official: str = Field(..., description="Official product name")
@@ -60,7 +61,10 @@ class Product(BaseModel):
             ]
         elif self.product_type in (ProductType.CO2_SENSOR_VMI, ProductType.CO2_SENSOR_VMS):
             return [Co2SensorRegister.CO2]
-        elif self.product_type in (ProductType.HUMIDITY_SENSOR_VMI, ProductType.HUMIDITY_SENSOR_VMS):
+        elif self.product_type in (
+            ProductType.HUMIDITY_SENSOR_VMI,
+            ProductType.HUMIDITY_SENSOR_VMS,
+        ):
             return [
                 HumiditySensorRegister.AMBIENT_TEMPERATURE,
                 HumiditySensorRegister.AMBIENT_HUMIDITY,
@@ -82,4 +86,5 @@ class Product(BaseModel):
 
     class Config:
         """Pydantic model configuration."""
+
         use_enum_values = True

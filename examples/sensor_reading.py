@@ -12,7 +12,7 @@ async def main():
         co2_sensor = await client.connect(
             device_id="bedroom_co2",
             host="192.168.1.101",  # Replace with your sensor IP
-            product_type=ProductType.CO2_SENSOR_VMS
+            product_type=ProductType.CO2_SENSOR_VMS,
         )
 
         # Read CO2 level
@@ -24,7 +24,7 @@ async def main():
         humidity_sensor = await client.connect(
             device_id="bathroom_humidity",
             host="192.168.1.102",  # Replace with your sensor IP
-            product_type=ProductType.HUMIDITY_SENSOR_VMS
+            product_type=ProductType.HUMIDITY_SENSOR_VMS,
         )
 
         # Read temperature and humidity

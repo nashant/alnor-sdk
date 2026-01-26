@@ -11,7 +11,7 @@ async def main():
         device = await client.connect(
             device_id="my_hrv",
             host="192.168.1.100",  # Replace with your device IP
-            product_type=ProductType.HEAT_RECOVERY_UNIT
+            product_type=ProductType.HEAT_RECOVERY_UNIT,
         )
 
         print(f"Connected to device: {device.device_id}")

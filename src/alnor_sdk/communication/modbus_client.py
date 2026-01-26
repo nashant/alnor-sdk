@@ -70,9 +70,7 @@ class ModbusClient:
                 )
             logger.info(f"Connected to Modbus device at {self.host}:{self.port}")
         except Exception as e:
-            raise ConnectionError(
-                f"Failed to connect to {self.host}:{self.port}: {str(e)}"
-            ) from e
+            raise ConnectionError(f"Failed to connect to {self.host}:{self.port}: {str(e)}") from e
 
     async def disconnect(self) -> None:
         """Disconnect from the Modbus TCP device."""
@@ -95,9 +93,7 @@ class ModbusClient:
         """Check if client is connected."""
         return self._connected and self._client is not None
 
-    async def read_holding_registers(
-        self, start_address: int, count: int = 1
-    ) -> list[int]:
+    async def read_holding_registers(self, start_address: int, count: int = 1) -> list[int]:
         """Read holding registers from device.
 
         Modbus holding registers are 16-bit registers used for read/write data.
@@ -220,24 +216,16 @@ class ModbusClient:
             )
 
             if response.isError():
-                raise RegisterWriteError(
-                    f"Failed to write register {address}: {response}"
-                )
+                raise RegisterWriteError(f"Failed to write register {address}: {response}")
 
             logger.debug(f"Successfully wrote {value} to register {address}")
 
         except ModbusException as e:
-            raise RegisterWriteError(
-                f"Modbus error writing register {address}: {str(e)}"
-            ) from e
+            raise RegisterWriteError(f"Modbus error writing register {address}: {str(e)}") from e
         except Exception as e:
-            raise RegisterWriteError(
-                f"Failed to write register {address}: {str(e)}"
-            ) from e
+            raise RegisterWriteError(f"Failed to write register {address}: {str(e)}") from e
 
-    async def write_registers(
-        self, start_address: int, values: List[int]
-    ) -> None:
+    async def write_registers(self, start_address: int, values: List[int]) -> None:
         """Write multiple holding registers.
 
         Args:

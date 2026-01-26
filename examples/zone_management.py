@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from alnor_sdk.communication.cloud_client import CloudClient
 
+
 async def zone_management_example():
     """Demonstrate zone management operations."""
     # Load credentials from environment variables
@@ -17,7 +18,9 @@ async def zone_management_example():
     password = os.getenv("ALNOR_CLOUD_PASSWORD")
 
     if not username or not password:
-        print("Error: ALNOR_CLOUD_USERNAME and ALNOR_CLOUD_PASSWORD environment variables must be set")
+        print(
+            "Error: ALNOR_CLOUD_USERNAME and ALNOR_CLOUD_PASSWORD environment variables must be set"
+        )
         sys.exit(1)
 
     async with CloudClient(username, password) as client:
@@ -88,6 +91,7 @@ async def zone_management_example():
             print(f"   - {zone.get('name', 'Unnamed')} (ID: {zone.get('zoneId')})")
 
         print("\n✓ Zone management example completed!")
+
 
 if __name__ == "__main__":
     asyncio.run(zone_management_example())

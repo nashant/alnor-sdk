@@ -52,12 +52,7 @@ class HeatRecoveryUnitController:
         ```
     """
 
-    def __init__(
-        self,
-        client: RegisterClientProtocol,
-        device_id: str,
-        product_type: str
-    ):
+    def __init__(self, client: RegisterClientProtocol, device_id: str, product_type: str):
         """Initialize controller.
 
         Args:
@@ -216,9 +211,7 @@ class HeatRecoveryUnitController:
             RegisterWriteError: If writing register fails
         """
         try:
-            await self.client.write_register(
-                HeatRecoveryUnitRegister.RESET_AIR_FILTER_TIMER, 1
-            )
+            await self.client.write_register(HeatRecoveryUnitRegister.RESET_AIR_FILTER_TIMER, 1)
             logger.info("Reset air filter timer")
         except Exception as e:
             logger.error(f"Failed to reset filter timer: {e}")
@@ -262,9 +255,7 @@ class HeatRecoveryUnitController:
         Raises:
             RegisterReadError: If reading register fails
         """
-        return await self.client.read_register(
-            HeatRecoveryUnitRegister.AIR_FILTER_DAYS_REMAINING
-        )
+        return await self.client.read_register(HeatRecoveryUnitRegister.AIR_FILTER_DAYS_REMAINING)
 
     async def get_fault_info(self) -> tuple[int, int]:
         """Get fault status and code.
@@ -275,10 +266,12 @@ class HeatRecoveryUnitController:
         Raises:
             RegisterReadError: If reading register fails
         """
-        data = await self.client.read_registers_batch([
-            HeatRecoveryUnitRegister.FAULT_STATUS,
-            HeatRecoveryUnitRegister.FAULT_CODE,
-        ])
+        data = await self.client.read_registers_batch(
+            [
+                HeatRecoveryUnitRegister.FAULT_STATUS,
+                HeatRecoveryUnitRegister.FAULT_CODE,
+            ]
+        )
         fault_status = data[HeatRecoveryUnitRegister.FAULT_STATUS]
         fault_code = data[HeatRecoveryUnitRegister.FAULT_CODE]
         return (fault_status, fault_code)
