@@ -206,28 +206,25 @@ See `examples/cloud_control.py` for a complete cloud API example.
 
 ## Supported Devices
 
+> ⚠️ **Testing Status**: Only the **HRU-PremAir-450** has been tested and verified to work. All other devices listed below are based on product IDs found in the SDK but remain **completely untested**. If you test any of these devices, please report your results!
+
 ### Exhaust Fans
-- **VMC-02VJ04** (Product ID: 0001c844)
-- Control: Speed adjustment
-- Sensors: Fan speed, ventilation mode
+- ⚠️ **VMC-02VJ04** (Product ID: 0001c844) - **UNTESTED**
 
 ### Heat Recovery Units
-- **VMD-02RMS37-2** (Product ID: 0001c89f)
-- **VMD-02RPS54** (Product ID: 0001c84f)
-- **VMD-02RPS66** (Product ID: 0001c88e)
-- **VMD-02RPS78** (Product ID: 0001c8a0)
-- Control: Speed adjustment, bypass control
-- Sensors: Temperature (indoor/outdoor/exhaust/supply), fan speeds, filter status, fault codes
+- ✅ **HRU-PremAir-450** - **TESTED & WORKING** (via Cloud API)
+- ⚠️ **VMD-02RMS37-2** (Product ID: 0001c89f) - **UNTESTED**
+- ⚠️ **VMD-02RPS54** (Product ID: 0001c84f) - **UNTESTED**
+- ⚠️ **VMD-02RPS66** (Product ID: 0001c88e) - **UNTESTED**
+- ⚠️ **VMD-02RPS78** (Product ID: 0001c8a0) - **UNTESTED**
 
 ### CO2 Sensors
-- **VMS-02C05** (Product ID: 0001c845)
-- **VMI-02MC02** (Product ID: 0001c86c)
-- Sensors: CO2 level (ppm)
+- ⚠️ **VMS-02C05** (Product ID: 0001c845) - **UNTESTED**
+- ⚠️ **VMI-02MC02** (Product ID: 0001c86c) - **UNTESTED**
 
 ### Humidity Sensors
-- **VMS-02HB04** (Product ID: 0001c846)
-- **VMI-02MPH04** (Product ID: 0001c86a)
-- Sensors: Temperature, humidity
+- ⚠️ **VMS-02HB04** (Product ID: 0001c846) - **UNTESTED**
+- ⚠️ **VMI-02MPH04** (Product ID: 0001c86a) - **UNTESTED**
 
 ## Usage Examples
 
