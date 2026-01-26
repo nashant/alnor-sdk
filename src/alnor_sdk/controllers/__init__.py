@@ -4,7 +4,8 @@ Controllers provide high-level interfaces for interacting with specific device t
 
 - **BaseDeviceController**: Abstract base class for all controllers
 - **ExhaustFanController**: Control exhaust fan ventilation units
-- **HeatRecoveryUnitController**: Unified controller for heat recovery units (works with both Modbus and Cloud)
+- **HeatRecoveryUnitController**: Unified controller for heat recovery units
+  (works with both Modbus and Cloud)
 - **SensorController**: Read data from CO2 and humidity sensors
 
 Controllers handle device-specific register mappings and provide simple methods

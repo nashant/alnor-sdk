@@ -199,7 +199,8 @@ class AlnorClient:
         if device.product_type == ProductType.EXHAUST_FAN:
             return ExhaustFanController(client, device)
         elif device.product_type == ProductType.HEAT_RECOVERY_UNIT:
-            return HeatRecoveryUnitController(client, device.device_id, device.product_type)  # type: ignore[return-value]
+            # type: ignore[return-value]
+            return HeatRecoveryUnitController(client, device.device_id, device.product_type)
         elif device.product_type in (
             ProductType.CO2_SENSOR_VMI,
             ProductType.CO2_SENSOR_VMS,

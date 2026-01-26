@@ -1,10 +1,8 @@
 """Device management commands."""
 
 import asyncio
-from typing import Optional
 
 import typer
-from rich.progress import Progress, SpinnerColumn, TextColumn
 
 from ..config import get_config
 from ..formatters import get_formatter
@@ -15,8 +13,8 @@ app = typer.Typer(help="Manage devices")
 
 @app.command("list")
 def device_list(
-    local: bool = typer.Option(False, "--local", help="Show local devices only"),
-    cloud: bool = typer.Option(False, "--cloud", help="Show cloud devices only"),
+    _local: bool = typer.Option(False, "--local", help="Show local devices only"),
+    _cloud: bool = typer.Option(False, "--cloud", help="Show cloud devices only"),
     json_output: bool = typer.Option(False, "--json", help="JSON output"),
 ):
     """List all connected devices."""
@@ -179,8 +177,6 @@ async def watch_device_status(device_id: str, json_output: bool):
         device_id: Device identifier
         json_output: Whether to output JSON
     """
-    import time
-
     from ...client import AlnorClient
     from ...devices import DeviceType
 

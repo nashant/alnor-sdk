@@ -120,7 +120,9 @@ async def monitor_device(device_id: str, interval: int):
                         panel = Panel(
                             table,
                             title=f"[bold white]{device_id}[/bold white] - Live Monitor",
-                            subtitle=f"[dim]Refreshing every {interval}s - Press Ctrl+C to stop[/dim]",
+                            subtitle=(
+                                f"[dim]Refreshing every {interval}s - " "Press Ctrl+C to stop[/dim]"
+                            ),
                             border_style="blue",
                         )
 

@@ -2,7 +2,6 @@
 
 import logging
 from abc import ABC, abstractmethod
-from typing import Optional
 
 from ..communication import ModbusClient
 from ..models import Device, DeviceState, ProductType

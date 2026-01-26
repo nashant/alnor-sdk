@@ -3,7 +3,8 @@
 This module provides utility functions and constants used throughout the SDK:
 
 - **Constants**: Magic numbers, thresholds, and configuration values
-- **Conversions**: Type conversion functions for Modbus addresses, temperatures, and ventilation modes
+- **Conversions**: Type conversion functions for Modbus addresses,
+  temperatures, and ventilation modes
 
 Example:
     ```python

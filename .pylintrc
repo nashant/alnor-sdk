@@ -1,0 +1,128 @@
+[MASTER]
+# Use multiple processes to speed up Pylint
+jobs=0
+
+# Python code to execute, usually for sys.path manipulation
+init-hook='import sys; sys.path.append("src")'
+
+[MESSAGES CONTROL]
+# Disable specific warnings that are intentional design choices
+
+disable=
+    # Intentional design choices
+    redefined-builtin,              # W0622: We intentionally override ConnectionError
+    unnecessary-ellipsis,           # W2301: Ellipsis in Protocol methods is correct syntax
+    unnecessary-pass,               # W0107: Pass statements in exception classes with docstrings
+    broad-exception-caught,         # W0718: Intentional error handling design
+    import-outside-toplevel,        # C0415: Intentional to avoid circular imports
+    duplicate-code,                 # R0801: Some duplication is acceptable in CLI helpers
+
+    # Style preferences (we prefer modern Python)
+    logging-fstring-interpolation,  # W1203: f-strings are more readable than lazy %
+    no-else-return,                 # R1705: elif after return is more readable
+
+    # False positives
+    import-error,                   # E0401: Pylint path resolution issues
+    no-member,                      # E1101: False positives with Pydantic
+    unexpected-keyword-arg,         # E1123: False positives with pymodbus
+
+    # Complexity checks (already disabled in CI)
+    too-few-public-methods,         # R0903: Data classes are fine
+    too-many-return-statements,     # R0911: Sometimes necessary
+    too-many-branches,              # R0912: Complex logic is sometimes needed
+    too-many-statements,            # R0915: Complex functions are sometimes needed
+    too-many-positional-arguments,  # R0917: Some APIs need many args
+    too-many-locals,                # R0914: Complex functions need many variables
+
+    # Other
+    unused-variable,                # W0612: Sometimes intentional in loops
+    global-statement,               # W0603: Intentional for singleton pattern
+    fixme,                          # W0511: TODOs are tracked separately
+    consider-using-in,              # R1714: Sometimes explicit is clearer
+    unused-argument,                # W0613: Typer CLI signatures need all params
+    using-f-string-that-does-not-have-any-interpolated-variables  # W1309: Sometimes clearer
+
+[REPORTS]
+# Set the output format
+output-format=colorized
+
+# Include message's id in output
+include-ids=yes
+
+# Reports are disabled by default
+reports=no
+
+# Activate score evaluation
+score=yes
+
+[BASIC]
+# Good variable names
+good-names=i,j,k,ex,Run,_,id,db,pk,ip,e
+
+# Regular expression for good function names
+function-rgx=[a-z_][a-z0-9_]{2,50}$
+
+# Regular expression for good method names
+method-rgx=[a-z_][a-z0-9_]{2,50}$
+
+# Regular expression for good class names
+class-rgx=[A-Z_][a-zA-Z0-9]+$
+
+# Regular expression for good constant names
+const-rgx=(([A-Z_][A-Z0-9_]*)|(__.*__))$
+
+[FORMAT]
+# Maximum number of characters on a single line
+max-line-length=100
+
+# Maximum number of lines in a module
+max-module-lines=1000
+
+# String used as indentation unit
+indent-string='    '
+
+# Allow the body of a class to be on the same line as the declaration
+single-line-class-stmt=no
+
+# Allow the body of an if to be on the same line as the test
+single-line-if-stmt=no
+
+[SIMILARITIES]
+# Minimum lines number of a similarity
+min-similarity-lines=10
+
+# Ignore imports when computing similarities
+ignore-imports=yes
+
+# Ignore docstrings when computing similarities
+ignore-docstrings=yes
+
+# Ignore comments when computing similarities
+ignore-comments=yes
+
+[DESIGN]
+# Maximum number of arguments for function / method
+max-args=7
+
+# Maximum number of locals for function / method body
+max-locals=20
+
+# Maximum number of return / yield for function / method body
+max-returns=8
+
+# Maximum number of branch for function / method body
+max-branches=15
+
+# Maximum number of statements in function / method body
+max-statements=60
+
+# Maximum number of attributes for a class
+max-attributes=10
+
+[IMPORTS]
+# Allow wildcard imports from packages
+allow-wildcard-with-all=yes
+
+[EXCEPTIONS]
+# Exceptions that will emit a warning when caught
+overgeneral-exceptions=BaseException

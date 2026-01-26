@@ -81,7 +81,7 @@ jobs:
 
     - name: Lint with pylint
       run: |
-        pylint src/alnor_sdk/ --disable=C0111,R0913,R0914,W0212,C0103
+        pylint src/alnor_sdk/
       continue-on-error: true
 
     - name: Type check with mypy
