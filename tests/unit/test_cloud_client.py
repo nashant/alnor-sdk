@@ -5,8 +5,9 @@ Cloud API returns Celsius directly, but Modbus returns raw values (Celsius * 10)
 CloudClient normalizes Cloud API values to match Modbus format.
 """
 
-import pytest
 from unittest.mock import AsyncMock, MagicMock
+
+import pytest
 
 from alnor_sdk.communication.cloud_client import CloudClient
 
@@ -57,7 +58,7 @@ class TestCloudClientTemperatureNormalization:
         mock_api.read_registers.return_value = {
             "41005": 21.5,  # Indoor temp (should be normalized)
             "41007": 12.3,  # Outdoor temp (should be normalized)
-            "41001": 78,    # Fan speed (should not be normalized)
+            "41001": 78,  # Fan speed (should not be normalized)
         }
 
         # Read multiple registers
@@ -66,7 +67,7 @@ class TestCloudClientTemperatureNormalization:
         # Temperatures should be normalized, fan speed unchanged
         assert result[41005] == 215  # 21.5 * 10
         assert result[41007] == 123  # 12.3 * 10
-        assert result[41001] == 78   # unchanged
+        assert result[41001] == 78  # unchanged
 
     @pytest.mark.asyncio
     async def test_all_temperature_registers_normalized(self, cloud_client, mock_api):

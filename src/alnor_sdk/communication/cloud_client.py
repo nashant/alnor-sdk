@@ -119,10 +119,7 @@ class CloudClient:
         data = await self.api.read_registers(self.device_id, addresses)
         # Convert string keys to int keys and normalize values
         # Normalize before converting to int to preserve float precision for temperatures
-        return {
-            int(addr): self._normalize_value(int(addr), value)
-            for addr, value in data.items()
-        }
+        return {int(addr): self._normalize_value(int(addr), value) for addr, value in data.items()}
 
     async def write_register(self, address: int, value: int) -> None:
         """Write a value to a single register.
