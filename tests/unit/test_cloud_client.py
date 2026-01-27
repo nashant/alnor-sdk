@@ -72,8 +72,8 @@ class TestCloudClientTemperatureNormalization:
     @pytest.mark.asyncio
     async def test_all_temperature_registers_normalized(self, cloud_client, mock_api):
         """Test that all known temperature registers are normalized."""
+        # Note: 41000 is NOT included as it's VENTILATION_SPEED for HRUs, not temperature
         temperature_registers = {
-            41000: 22.5,  # AMBIENT_TEMPERATURE (humidity sensor)
             41005: 21.5,  # INDOOR_TEMPERATURE (HRU)
             41007: 12.3,  # OUTDOOR_TEMPERATURE (HRU)
             41009: 18.7,  # EXHAUST_TEMPERATURE (HRU)
@@ -85,6 +85,24 @@ class TestCloudClientTemperatureNormalization:
             result = await cloud_client.read_register(address)
             expected = round(temp_celsius * 10)
             assert result == expected, f"Register {address}: expected {expected}, got {result}"
+
+    @pytest.mark.asyncio
+    async def test_ventilation_speed_register_not_normalized(self, cloud_client, mock_api):
+        """Test that register 41000 (VENTILATION_SPEED/mode) is NOT normalized.
+
+        Register 41000 has different meanings for different devices:
+        - HRU: VENTILATION_SPEED (mode value, should NOT be normalized)
+        - Humidity Sensor: AMBIENT_TEMPERATURE (would need normalization, but conflicts with HRU)
+
+        For HRUs, the Cloud API returns encoded mode values (0-7, 21-24, etc.) that should
+        be passed through unchanged to the controller.
+        """
+        # Cloud API returns mode value 2 (HOME mode)
+        mock_api.read_registers.return_value = {"41000": 2}
+        result = await cloud_client.read_register(41000)
+
+        # Should NOT be normalized (would be 20 if incorrectly treated as temperature)
+        assert result == 2, f"Mode value should not be normalized: expected 2, got {result}"
 
     @pytest.mark.asyncio
     async def test_temperature_rounding(self, cloud_client, mock_api):

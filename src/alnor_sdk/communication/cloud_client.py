@@ -9,8 +9,10 @@ from .alnor_cloud_api import AlnorCloudApi
 
 # Temperature registers that need conversion from Celsius to raw format
 # Cloud API returns Celsius directly, but controllers expect raw values (Celsius * 10)
+# Note: Register 41000 is NOT included because it has different meanings:
+#   - For Heat Recovery Units: VENTILATION_SPEED (mode/speed, already correct from API)
+#   - For Humidity Sensors: AMBIENT_TEMPERATURE (would need normalization, but conflicts with HRU)
 _TEMPERATURE_REGISTERS = {
-    41000,  # AMBIENT_TEMPERATURE (humidity sensor)
     41005,  # INDOOR_TEMPERATURE (heat recovery unit)
     41007,  # OUTDOOR_TEMPERATURE (heat recovery unit)
     41009,  # EXHAUST_TEMPERATURE (heat recovery unit)

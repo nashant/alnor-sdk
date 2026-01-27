@@ -398,8 +398,8 @@ app.add_typer(newcommand.app, name="newfeature")
 ## Versioning
 
 CLI versioned with SDK:
-- CLI version: `0.3.0`
-- SDK version: `0.3.0`
+- CLI version: `0.3.1`
+- SDK version: `0.3.1`
 - Shown with: `alnor --version`
 
 ## License

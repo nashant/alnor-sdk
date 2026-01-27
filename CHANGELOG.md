@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-01-27
+
+### Fixed
+- **Mode Detection Bug**: Fixed ventilation mode always showing as "nothing" for Heat Recovery Units
+  - Register 41000 was incorrectly normalized as temperature, breaking mode value parsing
+  - Removed 41000 from temperature normalization (it's VENTILATION_SPEED for HRUs, not temperature)
+  - Mode is now correctly detected (e.g., "home", "away", "auto", "party")
+
 ## [0.3.0] - 2026-01-27
 
 ### Added
