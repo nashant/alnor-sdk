@@ -28,7 +28,7 @@ Example:
     ```
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .client import AlnorClient
 from .exceptions import (
@@ -42,6 +42,7 @@ from .exceptions import (
     RegisterWriteError,
 )
 from .models import (
+    Bridge,
     Device,
     DeviceState,
     Product,
@@ -53,6 +54,7 @@ from .models import (
 __all__ = [
     "__version__",
     "AlnorClient",
+    "Bridge",
     "Device",
     "DeviceState",
     "Product",

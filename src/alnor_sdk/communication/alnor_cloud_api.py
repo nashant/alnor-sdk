@@ -14,6 +14,8 @@ from ..exceptions import (
     ConnectionError,
     DeviceNotFoundError,
 )
+from ..models import Bridge, Device, Zone
+from ..models.enums import ProductType
 
 
 class AlnorCloudApi:
@@ -217,14 +219,11 @@ class AlnorCloudApi:
         except aiohttp.ClientError as e:
             raise ConnectionError(f"Authentication request failed: {e}") from e
 
-    async def get_bridges(self) -> List[Dict[str, Any]]:
+    async def get_bridges(self) -> List[Bridge]:
         """Get list of user's bridges (gateways).
 
         Returns:
-            List of bridge dictionaries with keys:
-                - bridgeId: Unique bridge identifier
-                - name: User-assigned bridge name
-                - status: Connection status
+            List of Bridge objects
 
         Raises:
             ConnectionError: If not authenticated or request fails
@@ -236,20 +235,26 @@ class AlnorCloudApi:
         params = self._get_params()
 
         data = await self._make_request("get", url, params, "Get bridges request")
-        return data.get("bridges", [])
+        bridges_data = data.get("bridges", [])
 
-    async def get_devices(self, bridge_id: str) -> List[Dict[str, Any]]:
+        # Convert API response to Bridge objects
+        return [
+            Bridge(
+                bridge_id=bridge.get("bridgeId", ""),
+                name=bridge.get("name", ""),
+                status=bridge.get("status"),
+            )
+            for bridge in bridges_data
+        ]
+
+    async def get_devices(self, bridge_id: str) -> List[Device]:
         """Get devices associated with a bridge.
 
         Args:
             bridge_id: Bridge identifier from get_bridges()
 
         Returns:
-            List of device dictionaries with keys:
-                - deviceId: Unique device identifier
-                - name: User-assigned device name
-                - productId: Product type identifier
-                - zoneName: Zone assignment (optional)
+            List of Device objects
 
         Raises:
             ConnectionError: If not authenticated or request fails
@@ -261,9 +266,31 @@ class AlnorCloudApi:
         params = self._get_params({"bridgeId": bridge_id})
 
         data = await self._make_request("get", url, params, "Get devices request")
-        return data.get("devices", [])
+        devices_data = data.get("devices", [])
 
-    async def update_bridge_name(self, bridge_id: str, name: str) -> Dict[str, Any]:
+        # Convert API response to Device objects
+        devices = []
+        for device_dict in devices_data:
+            product_id = device_dict.get("productId", "")
+            product_type = ProductType.from_product_id(product_id)
+
+            # Skip devices with unknown product type or bridges
+            if product_type is None or product_type == ProductType.BRIDGE:
+                continue
+
+            device = Device(
+                device_id=device_dict.get("deviceId", ""),
+                product_id=product_id,
+                product_type=product_type,
+                name=device_dict.get("name", ""),
+                host="",  # Cloud devices don't have host
+                zone_name=device_dict.get("zoneName"),
+            )
+            devices.append(device)
+
+        return devices
+
+    async def update_bridge_name(self, bridge_id: str, name: str) -> Bridge:
         """Update the name of a bridge (gateway).
 
         Args:
@@ -271,9 +298,7 @@ class AlnorCloudApi:
             name: New name for the bridge
 
         Returns:
-            Updated bridge dictionary with keys:
-                - bridgeId: Bridge identifier
-                - name: Updated bridge name
+            Updated Bridge object
 
         Raises:
             ConnectionError: If not authenticated or request fails
@@ -284,19 +309,19 @@ class AlnorCloudApi:
         url = f"{self.BASE_URL}/bridge/updateName"
         params = self._get_params({"bridgeId": bridge_id, "name": name})
 
-        return await self._make_request("post", url, params, "Update bridge name request")
+        await self._make_request("post", url, params, "Update bridge name request")
 
-    async def update_device_name(self, device_id: str, name: str) -> Dict[str, Any]:
+        return Bridge(
+            bridge_id=bridge_id,
+            name=name,
+        )
+
+    async def update_device_name(self, device_id: str, name: str) -> None:
         """Update the name of a device.
 
         Args:
             device_id: Device identifier from get_devices()
             name: New name for the device
-
-        Returns:
-            Updated device dictionary with keys:
-                - deviceId: Device identifier
-                - name: Updated device name
 
         Raises:
             ConnectionError: If not authenticated or request fails
@@ -307,7 +332,7 @@ class AlnorCloudApi:
         url = f"{self.BASE_URL}/device/updateName"
         params = self._get_params({"deviceId": device_id, "name": name})
 
-        return await self._make_request("post", url, params, "Update device name request")
+        await self._make_request("post", url, params, "Update device name request")
 
     async def read_registers(
         self, device_id: str, registers: List[int], max_attempts: int = 20
@@ -548,7 +573,7 @@ class AlnorCloudApi:
             result_parser=None,
         )
 
-    async def create_zone(self, bridge_id: str, name: str) -> Dict[str, Any]:
+    async def create_zone(self, bridge_id: str, name: str) -> Zone:
         """Create a new zone on a bridge.
 
         Args:
@@ -556,7 +581,7 @@ class AlnorCloudApi:
             name: Name for the new zone
 
         Returns:
-            Dictionary with zoneId
+            Created Zone object
 
         Raises:
             ConnectionError: If request fails
@@ -567,16 +592,22 @@ class AlnorCloudApi:
         url = f"{self.BASE_URL}/bridge/zone/create"
         params = self._get_params({"bridgeId": bridge_id, "name": name})
 
-        return await self._make_request("post", url, params, "Create zone request")
+        data = await self._make_request("post", url, params, "Create zone request")
 
-    async def list_zones(self, bridge_id: str) -> List[Dict[str, Any]]:
+        return Zone(
+            zone_id=data.get("zoneId", ""),
+            name=name,
+            device_ids=[],
+        )
+
+    async def list_zones(self, bridge_id: str) -> List[Zone]:
         """List all zones on a bridge.
 
         Args:
             bridge_id: Bridge identifier from get_bridges()
 
         Returns:
-            List of zone dictionaries with zoneId and name
+            List of Zone objects
 
         Raises:
             ConnectionError: If request fails
@@ -588,9 +619,19 @@ class AlnorCloudApi:
         params = self._get_params({"bridgeId": bridge_id})
 
         data = await self._make_request("get", url, params, "List zones request")
-        return data.get("zones", [])
+        zones_data = data.get("zones", [])
 
-    async def update_zone(self, bridge_id: str, zone_id: str, name: str) -> Dict[str, Any]:
+        # Convert API response to Zone objects
+        return [
+            Zone(
+                zone_id=zone.get("zoneId", ""),
+                name=zone.get("name", ""),
+                device_ids=[],  # API doesn't return device_ids in list
+            )
+            for zone in zones_data
+        ]
+
+    async def update_zone(self, bridge_id: str, zone_id: str, name: str) -> Zone:
         """Update a zone's name.
 
         Args:
@@ -599,7 +640,7 @@ class AlnorCloudApi:
             name: New name for the zone
 
         Returns:
-            Updated zone dictionary
+            Updated Zone object
 
         Raises:
             ConnectionError: If request fails
@@ -610,17 +651,20 @@ class AlnorCloudApi:
         url = f"{self.BASE_URL}/bridge/zone/update"
         params = self._get_params({"bridgeId": bridge_id, "zoneId": zone_id, "name": name})
 
-        return await self._make_request("post", url, params, "Update zone request")
+        await self._make_request("post", url, params, "Update zone request")
 
-    async def delete_zone(self, bridge_id: str, zone_id: str) -> Dict[str, Any]:
+        return Zone(
+            zone_id=zone_id,
+            name=name,
+            device_ids=[],
+        )
+
+    async def delete_zone(self, bridge_id: str, zone_id: str) -> None:
         """Delete a zone.
 
         Args:
             bridge_id: Bridge identifier from get_bridges()
             zone_id: Zone identifier from list_zones()
-
-        Returns:
-            Updated zones list
 
         Raises:
             ConnectionError: If request fails
@@ -631,17 +675,14 @@ class AlnorCloudApi:
         url = f"{self.BASE_URL}/bridge/zone/delete"
         params = self._get_params({"bridgeId": bridge_id, "zoneId": zone_id})
 
-        return await self._make_request("post", url, params, "Delete zone request")
+        await self._make_request("post", url, params, "Delete zone request")
 
-    async def set_device_zone(self, device_id: str, zone_id: str) -> Dict[str, Any]:
+    async def set_device_zone(self, device_id: str, zone_id: str) -> None:
         """Assign a device to a zone.
 
         Args:
             device_id: Device identifier from get_devices()
             zone_id: Zone identifier from list_zones()
-
-        Returns:
-            Updated device dictionary
 
         Raises:
             ConnectionError: If request fails
@@ -652,4 +693,4 @@ class AlnorCloudApi:
         url = f"{self.BASE_URL}/device/zone/set"
         params = self._get_params({"deviceId": device_id, "zoneId": zone_id})
 
-        return await self._make_request("post", url, params, "Set device zone request")
+        await self._make_request("post", url, params, "Set device zone request")

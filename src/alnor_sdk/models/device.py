@@ -7,6 +7,20 @@ from pydantic import BaseModel, Field
 from .enums import ProductType, VentilationMode
 
 
+class Bridge(BaseModel):
+    """Represents an Alnor bridge (gateway device).
+
+    Attributes:
+        bridge_id: Unique bridge identifier
+        name: User-assigned bridge name
+        status: Connection status
+    """
+
+    bridge_id: str = Field(..., description="Unique bridge identifier")
+    name: str = Field(default="", description="User-assigned bridge name")
+    status: Optional[str] = Field(default=None, description="Connection status")
+
+
 class Device(BaseModel):
     """Represents a physical Alnor device.
 
@@ -24,8 +38,11 @@ class Device(BaseModel):
     product_id: str = Field(..., description="Product model identifier")
     product_type: ProductType = Field(..., description="Type of product")
     name: str = Field(default="", description="Device name")
-    host: str = Field(..., description="Device IP address or hostname")
+    host: str = Field(
+        default="", description="Device IP address or hostname (empty for cloud devices)"
+    )
     zone_id: Optional[str] = Field(default=None, description="Zone identifier")
+    zone_name: Optional[str] = Field(default=None, description="Zone name from cloud API")
     is_bridge: bool = Field(default=False, description="Whether device is a bridge")
 
     class Config:

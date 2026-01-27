@@ -3,6 +3,7 @@
 This module provides Pydantic models for type-safe data structures:
 
 **Core Models:**
+- **Bridge**: Represents an Alnor bridge (gateway) device
 - **Device**: Represents a physical Alnor device with connection info
 - **DeviceState**: Current operational state (temperatures, speeds, modes, etc.)
 - **Product**: Product information and capabilities
@@ -31,7 +32,7 @@ Example:
     ```
 """
 
-from .device import Device, DeviceState
+from .device import Bridge, Device, DeviceState
 from .enums import ProductType, VentilationMode
 from .product import Product
 from .registers import (
@@ -43,6 +44,7 @@ from .registers import (
 from .zone import Zone
 
 __all__ = [
+    "Bridge",
     "Device",
     "DeviceState",
     "Product",

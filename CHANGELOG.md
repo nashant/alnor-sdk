@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-01-27
+
+### Added
+- **Type-Safe API Responses**: Cloud API methods now return Pydantic model objects instead of raw dictionaries
+  - `get_bridges()` returns `List[Bridge]` objects
+  - `get_devices()` returns `List[Device]` objects with automatic product type mapping
+  - `list_zones()` returns `List[Zone]` objects
+  - `create_zone()`, `update_zone()` return `Zone` objects
+  - `update_bridge_name()` returns `Bridge` object
+- **New Bridge Model**: Added `Bridge` model to represent gateway devices
+- **Enhanced Device Model**: Added `zone_name` field and made `host` optional for cloud devices
+- **Comprehensive Tests**: Added 10 new tests for API response parsing
+
+### Changed
+- Cloud API methods now skip devices with unknown product types or bridge devices
+- Improved type safety across all Cloud API methods
+
 ## [0.2.0] - 2026-01-26
 
 ### Fixed

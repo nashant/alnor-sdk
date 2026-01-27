@@ -37,7 +37,7 @@ Manual workflow for publishing to Test PyPI for testing before production releas
 **Steps:**
 1. Go to Actions → "Publish to Test PyPI"
 2. Click "Run workflow"
-3. Enter version number (e.g., 0.2.0)
+3. Enter version number (e.g., 0.3.0)
 4. Workflow builds, validates, and publishes to Test PyPI
 5. Tests installation from Test PyPI
 
@@ -61,7 +61,7 @@ Manual workflow for publishing to production PyPI.
 
 **Steps:**
 1. Update version in pyproject.toml
-2. Create git tag: `git tag -a v0.2.0 -m "Release v0.2.0"`
+2. Create git tag: `git tag -a v0.3.0 -m "Release v0.3.0"`
 3. Go to Actions → "Publish to PyPI"
 4. Enter version and type "publish" to confirm
 5. Approve deployment (if environment protection enabled)
